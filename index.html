@@ -206,7 +206,7 @@ h2.sec{font-family:var(--f-display);font-weight:500;font-size:1.2rem;margin:10px
         <span class="status" id="sp-rep-state" role="status"></span>
         <small>מוסיף בסוף כל גיליון רק פק"אות שעוד לא מופיעות בו, בצבע צהוב. העמודות מותאמות לפי הכותרות בקובץ. צריך להיות מחוברים עם Microsoft.</small></div>
       <div id="sum-notes" style="display:flex;flex-direction:column;gap:8px"></div>
-      <div class="wa-head"><h2 class="sec">הודעות וואטסאפ · אירועים <small style="font-size:.7rem;color:var(--muted);font-weight:400">גרסה 12.11-3</small></h2><span class="status" id="wa-count"></span></div>
+      <div class="wa-head"><h2 class="sec">הודעות וואטסאפ · אירועים <small style="font-size:.7rem;color:var(--muted);font-weight:400">גרסה 20.12-1</small></h2><span class="status" id="wa-count"></span></div>
       <div class="wa-find"><label for="wa-search">חיפוש פק"א</label><input id="wa-search" type="search" inputmode="numeric" autocomplete="off" placeholder="מספר פק&quot;א, שם או טלפון"><span class="status" id="wa-found"></span></div>
       <div class="tablebox" style="max-height:55vh"><table class="wa"><thead><tr><th>נשלח</th><th>הלקוח ענה</th><th>פק"א</th><th>תאריך</th><th>סוג אירוע בהודעה</th><th>סועדים</th><th>סטטוס בדיביסי</th><th>כתובת</th><th>איש קשר</th><th>טלפון</th><th></th></tr></thead><tbody id="wa-body"></tbody></table></div>
     </div>
@@ -1504,6 +1504,17 @@ document.addEventListener('DOMContentLoaded',()=>{
    not exactly the dashboard's; a dashboard column her sheet doesn't have is left out ---- */
 const SP_REPORT_DEFAULT='https://leebarltd.sharepoint.com/:x:/s/leebar/IQDLTuPBQO9aRJKTfPFTsyflAf9ZFwj5h_F3BvKrGAxa6rw?e=4AiP4V';
 const spReportLink=()=>{let v='';try{v=localStorage.getItem('spReport')||''}catch(e){}return v||SP_REPORT_DEFAULT};
+/* monthly files (yarin 2026-12-20): orders are added to the file of their delivery month; a month listed here has
+   fixed links, any other month uses the link in the field. Next month: add a line here */
+const SP_MONTHS={
+  '2027-01':{rep:'https://leebarltd.sharepoint.com/:x:/s/leebar/cQo_yrK2cq9cSri49JN48PeTEgUDVBAQYWUdiXLmbq9xlR8xOQ',taf:'https://leebarltd.sharepoint.com/:x:/s/leebar/cQrxH7kqR-FCT69InupxGR2QEgUD4KRsLIJIRLGnI3duQpvG7g'},
+};
+const monthOf=key=>/^\d{4}-\d{2}/.test(key||'')?key.slice(0,7):'';
+const MONTH_HE=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const monthName=m=>m?MONTH_HE[+m.slice(5)-1]+' '+m.slice(0,4):'';
+const spMonthLink=(m,kind)=>SP_MONTHS[m]&&SP_MONTHS[m][kind]||(kind==='rep'?spReportLink():spTafLink());
+// split the work by delivery month: [{m,link}] with one entry per file
+function spByMonth(keys,kind){const g=new Map();for(const k of keys){const m=monthOf(k),l=spMonthLink(m,kind);if(!g.has(l))g.set(l,{link:l,months:new Set()});g.get(l).months.add(m)}return [...g.values()]}
 const hdrKey=h=>String(h==null?'':h).replace(/["'״׳:\s\-_.]/g,'').replace(/^(?:מספר|מס)(?=פקא)/,'').replace(/טיבעוני/g,'טבעוני').replace(/צימחוני/g,'צמחוני').replace(/פלאפון/g,'טלפון');
 async function spItem(url){
   const id='u!'+btoa(unescape(encodeURIComponent(url))).replace(/=+$/,'').replace(/\//g,'_').replace(/\+/g,'-');
@@ -1563,9 +1574,17 @@ async function spAddToReport(){
   if(!sumRes){st.textContent='צריך קודם להעלות את שני הקבצים.';return}
   if(!spAcct){st.textContent='צריך קודם להתחבר עם Microsoft (למעלה, ליד "שמירה משותפת").';return}
   const btn=$('btn-sp-rep');btn.disabled=true;st.textContent='בודק מה כבר יש בטבלת הסיכום...';
+  const files=spByMonth([...new Set(sumRes.sheets.flatMap(s=>s.entries.map(e=>e.p.dateKey)))],'rep'), msgs=[];
+  for(const F of files){const r=await spAddToReportFile(F);if(r)msgs.push(r)}
+  st.textContent=msgs.join(' ║ ');
+  btn.disabled=false;
+}
+async function spAddToReportFile(F){
+  const st=$('sp-rep-state');let out='';
   try{
-    const wb=await spItem(spReportLink()),plan=[];
-    for(const s of sumRes.sheets){
+    const wb=await spItem(F.link),plan=[];
+    for(const s0 of sumRes.sheets){
+      const s={...s0,entries:s0.entries.filter(e=>F.months.has(monthOf(e.p.dateKey)))};
       if(!s.entries.length)continue;
       const ws=wb.base+"/worksheets/"+encodeURIComponent(s.def.name);
       const r=await spFetch(ws+"/usedRange(valuesOnly=true)?$select=address,values");
@@ -1575,7 +1594,7 @@ async function spAddToReport(){
       plan.push({s,ws,top,...spReportRows(s,u.values)});
     }
     const add=plan.filter(x=>x.rows&&x.rows.length);
-    if(!add.length){st.textContent='אין פק"אות חדשות. כל הפק"אות כבר בטבלת הסיכום ('+wb.name+').';btn.disabled=false;return}
+    if(!add.length)return 'אין פק"אות חדשות. כל הפק"אות כבר בטבלת הסיכום ('+wb.name+').';
     const sumTxt=add.map(x=>x.s.def.name+': '+x.pos).join(' · ');
     if(!confirm('להוסיף לטבלת הסיכום "'+wb.name+'" פק"אות חדשות בצהוב?\n'+sumTxt))throw new Error('בוטל');
     const J={'Content-Type':'application/json'}, call=(u,m,b)=>spFetch(u,{method:m,headers:J,body:JSON.stringify(b)});
@@ -1604,9 +1623,9 @@ async function spAddToReport(){
       }
     }
     const skip=plan.filter(x=>x.err).map(x=>x.s.def.name+' ('+x.err+')');
-    st.textContent='נוספו בצהוב לטבלת הסיכום: '+sumTxt+(skip.length?' · לא עודכן: '+skip.join(', '):'');
-  }catch(e){st.textContent=e.message==='בוטל'?'לא נוסף דבר.':'עדכון טבלת הסיכום נכשל: '+(e.message||e)}
-  btn.disabled=false;
+    out='נוספו בצהוב ל"'+wb.name+'": '+sumTxt+(skip.length?' · לא עודכן: '+skip.join(', '):'');
+  }catch(e){out=e.message==='בוטל'?'לא נוסף דבר ל'+[...F.months].map(monthName).join(', ')+'.':'עדכון טבלת הסיכום נכשל: '+(e.message||e)}
+  return out;
 }
 document.addEventListener('DOMContentLoaded',()=>{
   const l=$('sp-rep-link');l.value=spReportLink();
@@ -1633,12 +1652,18 @@ async function spAddToTaf(){
   if(!result){st.textContent='צריך קודם להעלות את שני הקבצים.';return}
   if(!spAcct){st.textContent='צריך קודם להתחבר עם Microsoft (למעלה, ליד "שמירה משותפת").';return}
   const btn=$('btn-sp-taf');btn.disabled=true;st.textContent='בודק מה כבר יש בקובץ ההזמנות...';
+  const files=spByMonth(result.dates.filter(d=>included.has(d.key)&&d.rows.length).map(d=>d.key),'taf'), msgs=[];
+  for(const F of files){const r=await spAddToTafFile(F);if(r)msgs.push(r)}
+  st.textContent=msgs.join(' ║ ');
+  btn.disabled=false;
+}
+async function spAddToTafFile(F){
   const J={'Content-Type':'application/json'}, call=(u,m,b)=>spFetch(u,{method:m,headers:J,body:JSON.stringify(b)});
   try{
-    const wb=await spItem(spTafLink());
+    const wb=await spItem(F.link);
     const lr=await spFetch(wb.base+'/worksheets?$select=name');if(!lr.ok)throw new Error('קריאת הגיליונות נכשלה ('+lr.status+')');
     const names=(await lr.json()).value.map(w=>w.name);
-    const days=result.dates.filter(d=>included.has(d.key)&&d.rows.length), plan=[], missing=[];
+    const days=result.dates.filter(d=>included.has(d.key)&&d.rows.length&&F.months.has(monthOf(d.key))), plan=[], missing=[];
     for(const d of days){
       const name=d.date&&spTafSheet(names,d.date);if(!name){missing.push(d.name);continue}
       const ws=wb.base+"/worksheets/"+encodeURIComponent(name);
@@ -1657,7 +1682,7 @@ async function spAddToTaf(){
         const m=(a.address.split('!')[1]||'').match(/\d+$/);tbl={id:t.id,end:m?Number(m[0]):0}}}
       plan.push({d,name,ws,top,last,rows,tbl,pos:new Set(fresh.map(r=>r.po)).size});
     }
-    if(!plan.length){st.textContent='אין פק"אות חדשות להוסיף'+(missing.length?' · אין גיליון ל: '+missing.join(', '):'')+'.';btn.disabled=false;return}
+    if(!plan.length)return '"'+wb.name+'": אין פק"אות חדשות להוסיף'+(missing.length?' · אין גיליון ל: '+missing.join(', '):'')+'.';
     const sumTxt=plan.map(x=>x.name+': '+x.pos).join(' · ');
     if(!confirm('להוסיף לקובץ "'+wb.name+'" פק"אות חדשות בצהוב?\n'+sumTxt+(missing.length?'\n\nאין גיליון לתאריכים: '+missing.join(', '):'')))throw new Error('בוטל');
     for(const x of plan){
@@ -1685,9 +1710,8 @@ async function spAddToTaf(){
       }
       await call(x.ws+"/range(address='A"+r0+":Z"+r1+"')/format/fill",'PATCH',{color:'#FFFF00'});
     }
-    st.textContent='נוספו בצהוב לקובץ ההזמנות: '+sumTxt+(missing.length?' · אין גיליון ל: '+missing.join(', '):'');
-  }catch(e){st.textContent=e.message==='בוטל'?'לא נוסף דבר.':'עדכון קובץ ההזמנות נכשל: '+(e.message||e)}
-  btn.disabled=false;
+    return 'נוספו בצהוב ל"'+wb.name+'": '+sumTxt+(missing.length?' · אין גיליון ל: '+missing.join(', '):'');
+  }catch(e){return e.message==='בוטל'?'לא נוסף דבר ל'+[...F.months].map(monthName).join(', ')+'.':'עדכון קובץ ההזמנות נכשל: '+(e.message||e)}
 }
 document.addEventListener('DOMContentLoaded',()=>{
   const l=$('sp-taf-link');l.value=spTafLink();
