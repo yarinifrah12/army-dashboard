@@ -147,13 +147,96 @@ h2.sec{font-family:var(--f-display);font-weight:500;font-size:1.2rem;margin:10px
 .route-pick label{font-weight:600}
 .wa td.rwrap{white-space:normal;min-width:150px;max-width:340px}
 .wa td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+
+/* ---- ליקוט ושינוע ---- */
+.trlink{display:inline-block;margin-top:8px;font-weight:700;color:var(--on-accent);background:var(--accent);border-radius:8px;padding:6px 14px;text-decoration:none}
+.tr{max-width:1280px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.trtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.trtop h1{font-family:var(--f-display);font-size:1.5rem;margin:0}
+.trtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.trtools input,.trbar select,.trbar input,.trform input,.trcfg input,.trcfg textarea{font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);min-width:0}
+.btnlink{display:inline-block;font-weight:700;border:1.5px solid var(--accent);border-radius:8px;padding:9px 16px;text-decoration:none;color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button.tiny{padding:3px 10px;font-size:.85rem}
+.status .bad,.bad{color:var(--bad)}
+.trscan{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.trscan label{font-weight:700;font-family:var(--f-display)}
+.trscan>div:first-of-type{display:flex;gap:8px}
+.trscan input{flex:1;font:inherit;font-size:1.4rem;font-family:var(--f-mono);padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0}
+.trscan input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.trlog{display:flex;flex-wrap:wrap;gap:6px;font-size:.82rem}
+.lg{border-radius:6px;padding:1px 8px;background:var(--accent-soft)}
+.lg.bad{background:var(--bad-soft);color:var(--bad)}.lg.warn{background:var(--warn-soft);color:var(--warn)}
+.trbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.trbar label{font-weight:600}.trbar input{width:280px;max-width:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--fg);font-weight:400;position:relative;overflow:hidden}
+.kpi b{font-family:var(--f-mono);font-size:1.6rem;line-height:1.1}
+.kpi span{color:var(--muted);font-size:.88rem}
+.kpi.on{border-color:var(--accent);background:var(--accent-soft)}
+.kpi.wait b{color:var(--muted)}.kpi.pick b{color:#1a63c7}.kpi.lack b{color:var(--bad)}.kpi.ready b{color:var(--warn)}.kpi.out b{color:#7a3fc2}.kpi.done b{color:#1e8e3e}
+.kpi.wide{grid-column:span 2}
+.kpi i,.prog i{position:absolute;inset-inline-start:0;bottom:0;height:5px;width:var(--p);background:#1e8e3e}
+.trt td.po{font-family:var(--f-mono);font-weight:700;font-size:1rem;white-space:nowrap}
+.trt td.wrapc{white-space:normal;min-width:120px;max-width:280px}
+.trt tbody tr{cursor:pointer}.trt tbody tr:hover td{background:var(--accent-soft)}
+.trt tr.st-done td{background:var(--green-row)}.trt tr.st-gone td{color:var(--muted);text-decoration:line-through}
+.stp{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700;white-space:nowrap;border:1.5px solid currentColor}
+.stp.wait,.stp.none,.stp.gone{color:var(--muted)}.stp.pick{color:#1a63c7}.stp.short{color:var(--bad)}.stp.ready{color:var(--warn)}.stp.out{color:#7a3fc2}.stp.done{color:#1e8e3e}
+.trpo{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pohead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pobig{font-family:var(--f-display);font-size:1.4rem}.pobig b{font-family:var(--f-mono);font-size:2.6rem;letter-spacing:.02em}
+.prog{position:relative;padding:8px 12px 12px;border-radius:8px;background:var(--bg);overflow:hidden}.prog b{font-family:var(--f-mono);font-size:1.3rem}
+.podl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}.podl dt{color:var(--muted);font-weight:600}.podl dd{margin:0;overflow-wrap:anywhere}
+.trform{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;border:1px dashed var(--line);border-radius:10px;padding:10px}
+.trform h3{width:100%;margin:0;font-family:var(--f-display);font-weight:500;font-size:1rem}
+.trform label{display:flex;flex-direction:column;gap:3px;font-weight:600;font-size:.9rem}
+.trform small{width:100%;color:var(--muted)}
+.trh{margin:4px 0 0;font-family:var(--f-display);font-weight:500;font-size:1.05rem}
+.pks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.pk{display:flex;flex-direction:column;gap:3px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.pk b{font-family:var(--f-mono);font-size:1.25rem}.pk span{font-size:.9rem}.pk small{color:var(--muted);font-size:.8rem}
+.pk.got{border-color:#1e8e3e;background:var(--green-row)}.pk.got small{color:var(--fg)}
+.pk button{align-self:flex-start}
+.prods ul{margin:6px 0 0;padding-inline-start:20px}.prods summary{cursor:pointer;font-weight:600}
+.trcfg{display:flex;flex-direction:column;gap:8px}.trcfg label{display:flex;flex-direction:column;gap:4px;font-weight:600}.trcfg h3{margin:0}
+.trflash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;cursor:pointer}
+.trflash div{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.trflash b{font-family:var(--f-display);font-size:clamp(2rem,7vw,3.6rem);line-height:1.15}
+.trflash span{font-size:clamp(1.1rem,3.6vw,1.6rem)}.trflash b.big{font-family:var(--f-mono);font-size:clamp(2.4rem,9vw,4.4rem);display:inline-block;margin-top:6px}
+.trflash small{opacity:.8}
+.trflash.good,.trflash.done{background:#188038}.trflash.bad{background:#c5221f}.trflash.warn{background:#b06000}.trflash.info{background:#1a63c7}
+.trcam{position:fixed;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.trcam video{width:100%;max-height:78vh;object-fit:cover}
+.trcam .aim{position:absolute;top:calc(39vh - 50px);left:8%;right:8%;height:100px;border:3px solid #4fbfa8;border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.25);pointer-events:none}
+.trcam .camtxt{color:#fff;font-weight:600}.trcam button{font-size:1.1rem}
+.trprint{display:none}
+@media print{body.trprinting>*:not(.trprint){display:none!important}body.trprinting .trprint{display:block!important;color:#000;font-family:Arial,sans-serif}
+  .trprint table{border-collapse:collapse;width:100%}.trprint td,.trprint th{border:1px solid #888;padding:6px 8px;text-align:right}.trprint h1{font-size:20pt;margin:0 0 6px}}
+@media (max-width:640px){.trscan>div:first-of-type{flex-wrap:wrap}.trscan input{flex-basis:100%}.trscan button{flex:1}.trlog .lg:nth-child(n+4){display:none}.kpi.wide{grid-column:auto}.pobig b{font-size:2.1rem}.tr{padding:10px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
+<div id="tr" class="tr" hidden dir="rtl">
+  <div class="trtop">
+    <div><h1>ליקוט ושינוע לפי פק"א</h1><span class="status" id="tr-sync"></span> <button type="button" class="ghost tiny" id="tr-login" hidden>התחברות עם Microsoft</button></div>
+    <div class="trtools"><label class="sr" for="tr-worker">שם העובד</label><input id="tr-worker" autocomplete="off" aria-label="שם העובד במכשיר הזה"><button type="button" class="ghost" id="tr-gear">הגדרות</button><a class="ghost btnlink" href="#">→ חזרה לממיר</a></div>
+  </div>
+  <div class="trscan"><label for="tr-scan" id="tr-scanlbl">סריקה</label><div><input id="tr-scan" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="סורקים את הברקוד שעל האריזה"><button type="button" class="primary" id="tr-scan-go">בדיקה</button><button type="button" class="primary" id="tr-cam-btn">📷 מצלמה</button></div><div class="trlog" id="tr-log" aria-live="polite"></div></div>
+  <div class="trcfg panel" id="tr-cfg" hidden></div>
+  <div class="trbar"><label for="tr-date">יום אספקה</label><select id="tr-date"></select><input id="tr-q" type="search" autocomplete="off" placeholder="חיפוש: פק&quot;א, לקוח או יעד" aria-label="חיפוש"><span class="status" id="tr-found"></span></div>
+  <div class="kpis" id="tr-kpi"></div>
+  <div class="note info" id="tr-empty" hidden>עוד אין פק"אות. הרשימה מתמלאת כשמעלים את ReportView ו-MultiReportView בממיר (במחשב מחובר עם Microsoft), ומשם היא עוברת לכל המכשירים.</div>
+  <div id="tr-listbox" class="tablebox"><table class="wa trt"><thead><tr><th>פק"א</th><th>לקוח</th><th>הזמנה</th><th>יעד</th><th>אספקה</th><th>מוצרים</th><th>מדבקות שהופקו</th><th>נאספו</th><th>נותרו</th><th>סטטוס</th></tr></thead><tbody id="tr-body"></tbody></table></div>
+  <div id="tr-po" class="trpo" hidden></div>
+  <div id="tr-cam" class="trcam" hidden><video id="tr-video" playsinline muted></video><i class="aim"></i><div class="camtxt" id="tr-camtxt">מכוונים את המצלמה לברקוד</div><button type="button" class="primary" id="tr-cam-x">סגירת המצלמה</button></div>
+  <div id="tr-flash" class="trflash" hidden role="alert"></div>
+</div>
+<div id="tr-print" class="trprint"></div>
 <div class="wrap" dir="rtl">
   <header>
     <div class="head-text">
       <h1>ממיר הזמנות יומי וטבלת סיכום</h1>
+      <a class="trlink" href="#shinua">ליקוט ושינוע לפי פק"א ←</a>
       <p>מעלים את ReportView ואת MultiReportView ומקבלים שני קבצים: הקובץ הסופי של חמגשיות ותפזורת (גיליון לכל תאריך אספקה, עם הסיכומון והנוסחאות של המטבח), וטבלת הסיכום (גיליון לכל סוג הזמנה בצבע קבוע, מחולק לפי תאריכים).</p>
     </div>
     <img class="logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSI1MDYiIGhlaWdodD0iMTI0IiB2aWV3Qm94PSIzMS41IDIyMSA1MDYgMTI0Ij48ZGVmcz48Zz48ZyBpZD0iZ2x5cGgtMC0wIj48cGF0aCBkPSJNIDEuOTM3NSAwIEwgMi40ODQzNzUgMCBMIDIuNDg0Mzc1IC02LjYwOTM3NSBMIDguOTM3NSAtNi42MDkzNzUgTCA4LjkzNzUgLTcuMTg3NSBMIDIuNDg0Mzc1IC03LjE4NzUgTCAyLjQ4NDM3NSAtMTMuMjM0Mzc1IEwgMTAuMjgxMjUgLTEzLjIzNDM3NSBMIDEwLjI4MTI1IC0xMy44MTI1IEwgMS45Mzc1IC0xMy44MTI1IFogTSAxLjkzNzUgMCAiLz48L2c+PGcgaWQ9ImdseXBoLTAtMSI+PHBhdGggZD0iTSA4LjUzMTI1IDAuMjgxMjUgQyAxMi40NTMxMjUgMC4yODEyNSAxNS42NzE4NzUgLTIuMzkwNjI1IDE1LjY3MTg3NSAtNi44NDM3NSBDIDE1LjY3MTg3NSAtMTEuNDUzMTI1IDEyLjQ4NDM3NSAtMTQuMjE4NzUgOC41MzEyNSAtMTQuMjE4NzUgQyA0LjU3ODEyNSAtMTQuMjE4NzUgMS4zNzUgLTExLjQ1MzEyNSAxLjM3NSAtNi44NDM3NSBDIDEuMzc1IC0yLjM5MDYyNSA0LjYwOTM3NSAwLjI4MTI1IDguNTMxMjUgMC4yODEyNSBaIE0gOC41MzEyNSAtMC4yOTY4NzUgQyA0Ljg3NSAtMC4yOTY4NzUgMS45ODQzNzUgLTIuNjg3NSAxLjk4NDM3NSAtNi44NDM3NSBDIDEuOTg0Mzc1IC0xMS4wNzgxMjUgNC43NjU2MjUgLTEzLjY0MDYyNSA4LjUzMTI1IC0xMy42NDA2MjUgQyAxMi4yODEyNSAtMTMuNjQwNjI1IDE1LjA3ODEyNSAtMTEuMDc4MTI1IDE1LjA3ODEyNSAtNi44NDM3NSBDIDE1LjA3ODEyNSAtMi42ODc1IDEyLjE3MTg3NSAtMC4yOTY4NzUgOC41MzEyNSAtMC4yOTY4NzUgWiBNIDguNTMxMjUgLTAuMjk2ODc1ICIvPjwvZz48ZyBpZD0iZ2x5cGgtMC0yIj48cGF0aCBkPSJNIDEuOTM3NSAwIEwgNi40ODQzNzUgMCBDIDEwLjg0Mzc1IDAgMTMuNzE4NzUgLTIuNjA5Mzc1IDEzLjcxODc1IC02LjY1NjI1IEMgMTMuNzE4NzUgLTExLjA0Njg3NSAxMC44MTI1IC0xMy44MTI1IDYuNDg0Mzc1IC0xMy44MTI1IEwgMS45Mzc1IC0xMy44MTI1IFogTSA2LjQ4NDM3NSAtMC41NzgxMjUgTCAyLjQ4NDM3NSAtMC41NzgxMjUgTCAyLjQ4NDM3NSAtMTMuMjM0Mzc1IEwgNi40ODQzNzUgLTEzLjIzNDM3NSBDIDEwLjUxNTYyNSAtMTMuMjM0Mzc1IDEzLjEyNSAtMTAuNzk2ODc1IDEzLjEyNSAtNi42NDA2MjUgQyAxMy4xMjUgLTIuODQzNzUgMTAuNTE1NjI1IC0wLjU3ODEyNSA2LjQ4NDM3NSAtMC41NzgxMjUgWiBNIDYuNDg0Mzc1IC0wLjU3ODEyNSAiLz48L2c+PGcgaWQ9ImdseXBoLTAtMyI+PC9nPjxnIGlkPSJnbHlwaC0wLTQiPjxwYXRoIGQ9Ik0gNi40MDYyNSAwLjI5Njg3NSBDIDkuMDMxMjUgMC4zMjgxMjUgMTEuMDQ2ODc1IC0xLjAxNTYyNSAxMS4wNDY4NzUgLTMuMzQzNzUgQyAxMS4wNDY4NzUgLTUuNDIxODc1IDkuNTYyNSAtNi42MjUgNy4wNzgxMjUgLTcuMjY1NjI1IEwgNS4yNjU2MjUgLTcuNzM0Mzc1IEMgMy4yMDMxMjUgLTguMjY1NjI1IDIgLTkuMDc4MTI1IDIgLTEwLjU3ODEyNSBDIDIgLTEyLjQwNjI1IDMuNTc4MTI1IC0xMy42MjUgNi4wNDY4NzUgLTEzLjY0MDYyNSBDIDcuODEyNSAtMTMuNjcxODc1IDkuMzEyNSAtMTMuMDkzNzUgMTAuMzQzNzUgLTEyLjE0MDYyNSBMIDEwLjczNDM3NSAtMTIuNTkzNzUgQyA5LjYwOTM3NSAtMTMuNSA4LjA0Njg3NSAtMTQuMjE4NzUgNi4wNDY4NzUgLTE0LjIwMzEyNSBDIDMuMjAzMTI1IC0xNC4yMDMxMjUgMS40Mzc1IC0xMi41OTM3NSAxLjQzNzUgLTEwLjU5Mzc1IEMgMS40Mzc1IC04LjYwOTM3NSAzIC03LjcxODc1IDUuMTg3NSAtNy4xNzE4NzUgTCA2LjkzNzUgLTYuNzE4NzUgQyA5IC02LjIwMzEyNSAxMC40ODQzNzUgLTUuMjY1NjI1IDEwLjQ4NDM3NSAtMy4zNDM3NSBDIDEwLjQ4NDM3NSAtMS4yMzQzNzUgOC42NzE4NzUgLTAuMjY1NjI1IDYuNDIxODc1IC0wLjI2NTYyNSBDIDQuNjcxODc1IC0wLjI2NTYyNSAyLjk2ODc1IC0wLjk1MzEyNSAxLjYwOTM3NSAtMi4wNzgxMjUgTCAxLjIwMzEyNSAtMS42MjUgQyAyLjY3MTg3NSAtMC41MzEyNSA0LjI1IDAuMjgxMjUgNi40MDYyNSAwLjI5Njg3NSBaIE0gNi40MDYyNSAwLjI5Njg3NSAiLz48L2c+PGcgaWQ9ImdseXBoLTAtNSI+PHBhdGggZD0iTSAxLjkzNzUgMCBMIDEwLjM3NSAwIEwgMTAuMzc1IC0wLjU3ODEyNSBMIDIuNDg0Mzc1IC0wLjU3ODEyNSBMIDIuNDg0Mzc1IC02Ljc2NTYyNSBMIDguOTM3NSAtNi43NjU2MjUgTCA4LjkzNzUgLTcuMzQzNzUgTCAyLjQ4NDM3NSAtNy4zNDM3NSBMIDIuNDg0Mzc1IC0xMy4yMzQzNzUgTCAxMC4zNzUgLTEzLjIzNDM3NSBMIDEwLjM3NSAtMTMuODEyNSBMIDEuOTM3NSAtMTMuODEyNSBaIE0gMS45Mzc1IDAgIi8+PC9nPjxnIGlkPSJnbHlwaC0wLTYiPjxwYXRoIGQ9Ik0gMS45Mzc1IDAgTCAyLjQ4NDM3NSAwIEwgMi40ODQzNzUgLTUuNTMxMjUgTCA2LjAzMTI1IC01LjUzMTI1IEMgOC41MTU2MjUgLTUuMjk2ODc1IDEwLjI2NTYyNSAtMi44NDM3NSAxMS41NDY4NzUgLTAuMzkwNjI1IEwgMTEuNzUgMCBMIDEyLjM5MDYyNSAwIEwgMTIuMTcxODc1IC0wLjQzNzUgQyAxMS4wNDY4NzUgLTIuNzE4NzUgOS4yMzQzNzUgLTUuMDkzNzUgNy42ODc1IC01LjYyNSBDIDkuODEyNSAtNS44MjgxMjUgMTEuNDUzMTI1IC03LjI5Njg3NSAxMS40NTMxMjUgLTkuNjI1IEMgMTEuNDY4NzUgLTEyIDkuNzk2ODc1IC0xMy44MTI1IDcuMDc4MTI1IC0xMy44MTI1IEwgMS45Mzc1IC0xMy44MTI1IFogTSA2Ljc4MTI1IC02LjA5Mzc1IEwgMi40ODQzNzUgLTYuMDkzNzUgTCAyLjQ4NDM3NSAtMTMuMjM0Mzc1IEwgNi44MjgxMjUgLTEzLjIzNDM3NSBDIDkuNTkzNzUgLTEzLjIzNDM3NSAxMC44OTA2MjUgLTExLjY4NzUgMTAuODkwNjI1IC05LjYyNSBDIDEwLjg5MDYyNSAtNy43NSA5LjYyNSAtNi4wOTM3NSA2Ljc4MTI1IC02LjA5Mzc1IFogTSA2Ljc4MTI1IC02LjA5Mzc1ICIvPjwvZz48ZyBpZD0iZ2x5cGgtMC03Ij48cGF0aCBkPSJNIDYuOTY4NzUgMCBMIDcuNTE1NjI1IDAgQyAxMC4zOTA2MjUgLTQuOTg0Mzc1IDEyLjIwMzEyNSAtOS41OTM3NSAxMy41NzgxMjUgLTEzLjgyODEyNSBMIDEyLjk2ODc1IC0xMy44MjgxMjUgQyAxMS44NDM3NSAtOS45ODQzNzUgOS44NTkzNzUgLTUuMzc1IDcuOTY4NzUgLTEuOTM3NSBMIDcuMjgxMjUgLTAuNjg3NSBMIDcuMTg3NSAtMC42ODc1IEwgNi41MzEyNSAtMS45MjE4NzUgQyA0LjcxODc1IC01LjM1OTM3NSAyLjc2NTYyNSAtMTAuMDc4MTI1IDEuNzAzMTI1IC0xMy44MjgxMjUgTCAxLjEwOTM3NSAtMTMuODI4MTI1IEMgMi40MDYyNSAtOS41OTM3NSA0LjE1NjI1IC00Ljk4NDM3NSA2Ljk2ODc1IDAgWiBNIDYuOTY4NzUgMCAiLz48L2c+PGcgaWQ9ImdseXBoLTAtOCI+PHBhdGggZD0iTSAxLjIwMzEyNSAwIEwgNy4zNTkzNzUgMCBMIDcuMzU5Mzc1IC0wLjU0Njg3NSBMIDQuNDg0Mzc1IC0wLjU0Njg3NSBMIDQuNDg0Mzc1IC0xMy4yNjU2MjUgTCA3LjM3NSAtMTMuMjY1NjI1IEwgNy4zNzUgLTEzLjgxMjUgTCAxLjIwMzEyNSAtMTMuODEyNSBMIDEuMjAzMTI1IC0xMy4yNjU2MjUgTCAzLjkzNzUgLTEzLjI2NTYyNSBMIDMuOTM3NSAtMC41NDY4NzUgTCAxLjIwMzEyNSAtMC41NDY4NzUgWiBNIDEuMjAzMTI1IDAgIi8+PC9nPjxnIGlkPSJnbHlwaC0wLTkiPjxwYXRoIGQ9Ik0gMS4zNzUgLTYuODc1IEMgMS4zNzUgLTIuNDA2MjUgNC42NTYyNSAwLjI2NTYyNSA4LjQ2ODc1IDAuMjY1NjI1IEMgMTAuOTUzMTI1IDAuMjY1NjI1IDEyLjk1MzEyNSAtMSAxNC4wMzEyNSAtMi4zNTkzNzUgTCAxMy41OTM3NSAtMi43NSBDIDEyLjU0Njg3NSAtMS40MjE4NzUgMTAuODc1IC0wLjMyODEyNSA4LjUxNTYyNSAtMC4zMjgxMjUgQyA1LjAxNTYyNSAtMC4zMjgxMjUgMS45ODQzNzUgLTIuNzE4NzUgMS45ODQzNzUgLTYuODc1IEMgMS45ODQzNzUgLTExLjA5Mzc1IDQuNzk2ODc1IC0xMy42NTYyNSA4LjUzMTI1IC0xMy42NTYyNSBDIDEwLjc4MTI1IC0xMy42NTYyNSAxMi41MTU2MjUgLTEyLjY1NjI1IDEzLjYwOTM3NSAtMTEuMTQwNjI1IEwgMTQuMDc4MTI1IC0xMS40ODQzNzUgQyAxMi44OTA2MjUgLTEzLjA5Mzc1IDEwLjk1MzEyNSAtMTQuMjM0Mzc1IDguNTE1NjI1IC0xNC4yMzQzNzUgQyA0LjYwOTM3NSAtMTQuMjM0Mzc1IDEuMzc1IC0xMS40Njg3NSAxLjM3NSAtNi44NzUgWiBNIDEuMzc1IC02Ljg3NSAiLz48L2c+PGcgaWQ9ImdseXBoLTAtMTAiPjxwYXRoIGQ9Ik0gNC45Njg3NSAwLjQ2ODc1IEMgNy4zMTI1IDAuNDg0Mzc1IDguOTA2MjUgLTAuODU5Mzc1IDEwLjA2MjUgLTIuMjgxMjUgQyAxMS41NjI1IC0wLjQ1MzEyNSAxMi42NDA2MjUgMC4yOTY4NzUgMTQuMDE1NjI1IDAuMDMxMjUgTCAxNC4yMzQzNzUgMCBMIDE0LjIwMzEyNSAtMC41MzEyNSBMIDE0LjAxNTYyNSAtMC41IEMgMTMuMjY1NjI1IC0wLjM3NSAxMi40ODQzNzUgLTAuMjk2ODc1IDEwLjM3NSAtMi43MDMxMjUgQyAxMS4wNDY4NzUgLTMuNjQwNjI1IDEyLjA5Mzc1IC01LjQ2ODc1IDEyLjU3ODEyNSAtNi43NSBMIDExLjk2ODc1IC02Ljc1IEMgMTEuNTQ2ODc1IC01LjU2MjUgMTAuNjU2MjUgLTMuOTUzMTI1IDEwLjAxNTYyNSAtMy4xMDkzNzUgTCA2LjE0MDYyNSAtNy4zNzUgQyA4LjAzMTI1IC04LjMyODEyNSA5LjMxMjUgLTkuNTE1NjI1IDkuMzU5Mzc1IC0xMS4yMDMxMjUgQyA5LjQwNjI1IC0xMy4wNzgxMjUgOCAtMTQuMjgxMjUgNi40Njg3NSAtMTQuMjgxMjUgQyA0LjgxMjUgLTE0LjI4MTI1IDMuMjY1NjI1IC0xMy4yMzQzNzUgMy4yNjU2MjUgLTExLjMxMjUgQyAzLjI2NTYyNSAtMTAuMjgxMjUgMy42NDA2MjUgLTkuNDIxODc1IDUuMjk2ODc1IC03LjU2MjUgQyAyLjE1NjI1IC02LjI1IDAuNzAzMTI1IC00LjU0Njg3NSAxLjA3ODEyNSAtMi4yOTY4NzUgQyAxLjM3NSAtMC41NDY4NzUgMy4wNjI1IDAuNDUzMTI1IDQuOTY4NzUgMC40Njg3NSBaIE0gNC45Njg3NSAtMC4wNDY4NzUgQyAzLjIzNDM3NSAtMC4wNjI1IDEuODI4MTI1IC0wLjk2ODc1IDEuNTkzNzUgLTIuMzc1IEMgMS4yNSAtNC4zOTA2MjUgMi42NDA2MjUgLTUuOTY4NzUgNS41OTM3NSAtNy4xNzE4NzUgTCA5LjczNDM3NSAtMi42NDA2MjUgQyA4LjY3MTg3NSAtMS4zMjgxMjUgNy4xNzE4NzUgLTAuMDMxMjUgNC45Njg3NSAtMC4wNDY4NzUgWiBNIDUuODI4MTI1IC03Ljc5Njg3NSBMIDUuNDg0Mzc1IC04LjIwMzEyNSBDIDQuMzQzNzUgLTkuNDUzMTI1IDMuNzgxMjUgLTEwLjI5Njg3NSAzLjc4MTI1IC0xMS4yOTY4NzUgQyAzLjgxMjUgLTEyLjg1OTM3NSA1LjAzMTI1IC0xMy43ODEyNSA2LjQ1MzEyNSAtMTMuNzUgQyA3LjY4NzUgLTEzLjc1IDguODU5Mzc1IC0xMi44MTI1IDguODI4MTI1IC0xMS4yMTg3NSBDIDguNzk2ODc1IC05LjcwMzEyNSA3LjY3MTg3NSAtOC42ODc1IDUuODI4MTI1IC03Ljc5Njg3NSBaIE0gNS44MjgxMjUgLTcuNzk2ODc1ICIvPjwvZz48ZyBpZD0iZ2x5cGgtMC0xMSI+PHBhdGggZD0iTSAxLjkzNzUgMCBMIDkuOTA2MjUgMCBMIDkuOTA2MjUgLTAuNTc4MTI1IEwgMi40ODQzNzUgLTAuNTc4MTI1IEwgMi40ODQzNzUgLTEzLjgxMjUgTCAxLjkzNzUgLTEzLjgxMjUgWiBNIDEuOTM3NSAwICIvPjwvZz48ZyBpZD0iZ2x5cGgtMC0xMiI+PHBhdGggZD0iTSA4LjUzMTI1IDAuMjgxMjUgQyAxMS4yNjU2MjUgMC4yODEyNSAxMy4wMTU2MjUgLTAuNzAzMTI1IDE0LjMxMjUgLTIuMTg3NSBMIDE0LjMxMjUgLTcuMTQwNjI1IEwgOS4yOTY4NzUgLTcuMTQwNjI1IEwgOS4yOTY4NzUgLTYuNTc4MTI1IEwgMTMuNzUgLTYuNTc4MTI1IEwgMTMuNzUgLTIuNDM3NSBDIDEyLjc1IC0xLjI1IDExLjAxNTYyNSAtMC4yOTY4NzUgOC41NzgxMjUgLTAuMjk2ODc1IEMgNC43NSAtMC4yOTY4NzUgMS45Njg3NSAtMi44MTI1IDEuOTY4NzUgLTYuODkwNjI1IEMgMS45Njg3NSAtMTEuMjE4NzUgNC41NjI1IC0xMy42NTYyNSA4LjQ4NDM3NSAtMTMuNjU2MjUgQyAxMC43NSAtMTMuNjU2MjUgMTIuNTYyNSAtMTIuNzUgMTMuNjQwNjI1IC0xMS41NjI1IEwgMTQuMDc4MTI1IC0xMS45Njg3NSBDIDEyLjkwNjI1IC0xMy4yMzQzNzUgMTAuOTIxODc1IC0xNC4yMzQzNzUgOC40Njg3NSAtMTQuMjM0Mzc1IEMgNC4zNzUgLTE0LjIzNDM3NSAxLjM3NSAtMTEuNTQ2ODc1IDEuMzc1IC02Ljg5MDYyNSBDIDEuMzc1IC0yLjUxNTYyNSA0LjQ2ODc1IDAuMjgxMjUgOC41MzEyNSAwLjI4MTI1IFogTSA4LjUzMTI1IDAuMjgxMjUgIi8+PC9nPjxnIGlkPSJnbHlwaC0wLTEzIj48cGF0aCBkPSJNIDUuOTM3NSAwIEwgNi40ODQzNzUgMCBMIDYuNDg0Mzc1IC0xMy4yNjU2MjUgTCAxMS4zNDM3NSAtMTMuMjY1NjI1IEwgMTEuMzQzNzUgLTEzLjgxMjUgTCAxLjEwOTM3NSAtMTMuODEyNSBMIDEuMTA5Mzc1IC0xMy4yNjU2MjUgTCA1LjkzNzUgLTEzLjI2NTYyNSBaIE0gNS45Mzc1IDAgIi8+PC9nPjwvZz48L2RlZnM+PGcgZmlsbD0icmdiKDEzLjcyOTg1OCUsIDEyLjE1OTcyOSUsIDEyLjU0ODgyOCUpIiBmaWxsLW9wYWNpdHk9IjEiPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMCIgeD0iMTM2LjExMTc1NSIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMTUxLjQ1NzUwNCIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMSIgeD0iMTcyLjI3MDQxMSIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMiIgeD0iMTkzLjA4MzMxOCIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMyIgeD0iMjEyLjAyOTg1MSIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNCIgeD0iMjIxLjgxNDE3OSIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNSIgeD0iMjM3LjcyNTQ5NiIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNiIgeD0iMjUzLjI1OTc2NyIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNyIgeD0iMjcwLjMyMTA3MyIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtOCIgeD0iMjg4Ljc3NzQ0NiIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtOSIgeD0iMzAxLjEyNTY4NCIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNSIgeD0iMzIwLjIyMzAzNCIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtNCIgeD0iMzM1Ljc1NzMwNiIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMyIgeD0iMzUxLjY2ODYyMiIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtMTAiIHg9IjM2MS40NTI5NTEiIHk9IjM0MS40NTk0ODYiLz48dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTMiIHg9IjM4MC4yMjk4MTMiIHk9IjM0MS40NTk0ODYiLz48dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTExIiB4PSIzOTAuMDE0MTQyIiB5PSIzNDEuNDU5NDg2Ii8+PHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xIiB4PSI0MDQuODg4NTg0IiB5PSIzNDEuNDU5NDg2Ii8+PHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xMiIgeD0iNDI1LjcwMTQ5MSIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtOCIgeD0iNDQ1LjYwOTQ4OSIgeT0iMzQxLjQ1OTQ4NiIvPjwvZz48ZyBmaWxsPSJyZ2IoMTMuNzI5ODU4JSwgMTIuMTU5NzI5JSwgMTIuNTQ4ODI4JSkiIGZpbGwtb3BhY2l0eT0iMSI+PHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC00IiB4PSI0NTcuOTQ4MzAxIiB5PSIzNDEuNDU5NDg2Ii8+PHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMC0xMyIgeD0iNDczLjg1OTYxNyIgeT0iMzQxLjQ1OTQ4NiIvPjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTAtOCIgeD0iNDkwLjA3MjU3IiB5PSIzNDEuNDU5NDg2Ii8+PC9nPjxnIGZpbGw9InJnYigxMy43Mjk4NTglLCAxMi4xNTk3MjklLCAxMi41NDg4MjglKSIgZmlsbC1vcGFjaXR5PSIxIj48dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTkiIHg9IjUwMi40MTEzODIiIHk9IjM0MS40NTk0ODYiLz48dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTQiIHg9IjUyMS41MDg3MzIiIHk9IjM0MS40NTk0ODYiLz48L2c+PHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTMuNzI5ODU4JSwgMTIuMTU5NzI5JSwgMTIuNTQ4ODI4JSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAxMzYuMTEzMjgxIDIyOC4wMjczNDQgTCAxMzkuMDYyNSAyMjguMDI3MzQ0IEwgMTM5LjA2MjUgMjk4LjcyNjU2MiBMIDE3OC43MTg3NSAyOTguNzI2NTYyIEwgMTc4LjcxODc1IDMwMS44MjgxMjUgTCAxMzYuMTEzMjgxIDMwMS44MjgxMjUgWiBNIDEzNi4xMTMyODEgMjI4LjAyNzM0NCAiLz48cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigxMy43Mjk4NTglLCAxMi4xNTk3MjklLCAxMi41NDg4MjglKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDE5NS40NDkyMTkgMjI4LjAyNzM0NCBMIDI0MC41MTk1MzEgMjI4LjAyNzM0NCBMIDI0MC41MTk1MzEgMjMxLjEyODkwNiBMIDE5OC40MDIzNDQgMjMxLjEyODkwNiBMIDE5OC40MDIzNDQgMjYyLjYxNzE4OCBMIDIzMi44OTA2MjUgMjYyLjYxNzE4OCBMIDIzMi44OTA2MjUgMjY1LjcxNDg0NCBMIDE5OC40MDIzNDQgMjY1LjcxNDg0NCBMIDE5OC40MDIzNDQgMjk4LjcyNjU2MiBMIDI0MC41MTk1MzEgMjk4LjcyNjU2MiBMIDI0MC41MTk1MzEgMzAxLjgyODEyNSBMIDE5NS40NDkyMTkgMzAxLjgyODEyNSBaIE0gMTk1LjQ0OTIxOSAyMjguMDI3MzQ0ICIvPjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDEzLjcyOTg1OCUsIDEyLjE1OTcyOSUsIDEyLjU0ODgyOCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gMjU4LjMzMjAzMSAyMjguMDI3MzQ0IEwgMzAzLjM5ODQzOCAyMjguMDI3MzQ0IEwgMzAzLjM5ODQzOCAyMzEuMTI4OTA2IEwgMjYxLjI4NTE1NiAyMzEuMTI4OTA2IEwgMjYxLjI4NTE1NiAyNjIuNjE3MTg4IEwgMjk1Ljc3MzQzOCAyNjIuNjE3MTg4IEwgMjk1Ljc3MzQzOCAyNjUuNzE0ODQ0IEwgMjYxLjI4NTE1NiAyNjUuNzE0ODQ0IEwgMjYxLjI4NTE1NiAyOTguNzI2NTYyIEwgMzAzLjM5ODQzOCAyOTguNzI2NTYyIEwgMzAzLjM5ODQzOCAzMDEuODI4MTI1IEwgMjU4LjMzMjAzMSAzMDEuODI4MTI1IFogTSAyNTguMzMyMDMxIDIyOC4wMjczNDQgIi8+PHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTMuNzI5ODU4JSwgMTIuMTU5NzI5JSwgMTIuNTQ4ODI4JSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA0MDEuMzEyNSAyODIuNTg5ODQ0IEMgNDAxLjMxMjUgMjcyLjg0NzY1NiAzOTUuMDE1NjI1IDI2NC43MzA0NjkgMzgxLjg3ODkwNiAyNjQuNzMwNDY5IEwgMzU2LjI5Njg3NSAyNjQuNzMwNDY5IEwgMzU2LjI5Njg3NSAyOTguODI4MTI1IEwgMzgyLjA3NDIxOSAyOTguODI4MTI1IEMgMzk0LjQ3NjU2MiAyOTguODI4MTI1IDQwMS4zMTI1IDI5MS42OTE0MDYgNDAxLjMxMjUgMjgyLjU4OTg0NCBNIDM5OC40NjA5MzggMjQ2LjY3NTc4MSBDIDM5OC40NjA5MzggMjM1Ljk0OTIxOSAzOTAuNzM0Mzc1IDIzMS4wMzEyNSAzODEuMzg2NzE5IDIzMS4wMzEyNSBMIDM1Ni4yOTY4NzUgMjMxLjAzMTI1IEwgMzU2LjI5Njg3NSAyNjEuOTI1NzgxIEwgMzgxLjg3ODkwNiAyNjEuOTI1NzgxIEMgMzkyLjMwODU5NCAyNjEuOTI1NzgxIDM5OC40NjA5MzggMjU1LjM4MjgxMiAzOTguNDYwOTM4IDI0Ni42NzU3ODEgTSAzNTMuMzQzNzUgMjI4LjAyNzM0NCBMIDM4MS4zODY3MTkgMjI4LjAyNzM0NCBDIDM5Mi42MDU0NjkgMjI4LjAyNzM0NCA0MDEuNTU4NTk0IDIzNC43MTg3NSA0MDEuNTU4NTk0IDI0Ni41NzQyMTkgQyA0MDEuNTU4NTk0IDI1NS43NzczNDQgMzk1LjI2MTcxOSAyNjEuMTQwNjI1IDM4OS43NSAyNjMuMjA3MDMxIEMgMzk3LjEzMjgxMiAyNjUuMDc0MjE5IDQwNC4zNjMyODEgMjcxLjIyNjU2MiA0MDQuMzYzMjgxIDI4Mi42ODc1IEMgNDA0LjM2MzI4MSAyOTIuODI0MjE5IDM5Ni45MzM1OTQgMzAxLjgyODEyNSAzODIuMDc0MjE5IDMwMS44MjgxMjUgTCAzNTMuMzQzNzUgMzAxLjgyODEyNSBaIE0gMzUzLjM0Mzc1IDIyOC4wMjczNDQgIi8+PHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTMuNzI5ODU4JSwgMTIuMTU5NzI5JSwgMTIuNTQ4ODI4JSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA1MjUuNjU2MjUgMjUwLjM2MzI4MSBDIDUyNS42NTYyNSAyMzkuMzQzNzUgNTE4LjY3MTg3NSAyMzEuMTI1IDUwMy45NTcwMzEgMjMxLjEyNSBMIDQ4MC43MzgyODEgMjMxLjEyNSBMIDQ4MC43MzgyODEgMjY5LjI1NzgxMiBMIDUwMy43MTQ4NDQgMjY5LjI1NzgxMiBDIDUxOC45MTc5NjkgMjY5LjI1NzgxMiA1MjUuNjU2MjUgMjYwLjQ0OTIxOSA1MjUuNjU2MjUgMjUwLjM2MzI4MSBNIDQ3Ny43ODUxNTYgMjI4LjAyNzM0NCBMIDUwNS4yMzgyODEgMjI4LjAyNzM0NCBDIDUxOS44MDA3ODEgMjI4LjAyNzM0NCA1MjguNzA3MDMxIDIzNy43MTg3NSA1MjguNjU2MjUgMjUwLjM2MzI4MSBDIDUyOC42MDkzNzUgMjYyLjgxMjUgNTE5Ljg5ODQzOCAyNzAuNjgzNTk0IDUwOC40ODgyODEgMjcxLjgxNjQwNiBDIDUxNi43NSAyNzQuNjIxMDk0IDUyNi40NDUzMTIgMjg3LjMxMjUgNTMyLjQ5NjA5NCAyOTkuNDY0ODQ0IEwgNTMzLjY3NTc4MSAzMDEuODI4MTI1IEwgNTMwLjIzMDQ2OSAzMDEuODI4MTI1IEwgNTI5LjE0ODQzOCAyOTkuNzYxNzE5IEMgNTIyLjI2MTcxOSAyODYuNjI1IDUxMi45NjQ4NDQgMjczLjUzOTA2MiA0OTkuNjc5Njg4IDI3Mi4yNTc4MTIgTCA0ODAuNzM4MjgxIDI3Mi4yNTc4MTIgTCA0ODAuNzM4MjgxIDMwMS44MjgxMjUgTCA0NzcuNzg1MTU2IDMwMS44MjgxMjUgWiBNIDQ3Ny43ODUxNTYgMjI4LjAyNzM0NCAiLz48cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigxMy43Mjk4NTglLCAxMi4xNTk3MjklLCAxMi41NDg4MjglKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDQ0Ny42Nzk2ODggMjY1LjIzMDQ2OSBMIDQ0NS4xMjg5MDYgMjU4LjY4MzU5NCBMIDQ0Mi44NTE1NjIgMjUzLjAxMTcxOSBMIDQ0MC42OTUzMTIgMjQ3Ljg0Mzc1IEwgNDM5LjIxODc1IDI0NC4yMzA0NjkgTCA0MzcuMzU1NDY5IDIzOS42NDg0MzggQyA0MzcuMjM4MjgxIDIzOS4zNTkzNzUgNDM2LjcxMDkzOCAyMzguNzYxNzE5IDQzNi40NjQ4NDQgMjM4LjYzMjgxMiBDIDQzNi4xNTYyNSAyMzguNDcyNjU2IDQzNS44NjMyODEgMjM5LjEwOTM3NSA0MzUuNzYxNzE5IDIzOS41OTc2NTYgTCA0MzAuODgyODEyIDI1Mi4wODIwMzEgTCA0MjcuMzY3MTg4IDI2MS4xNjc5NjkgTCA0MjYuNDMzNTk0IDI2NC40MjU3ODEgTCA0MjUuMDc4MTI1IDI2Ny44MTY0MDYgTCA0MjMuMzI0MjE5IDI3Mi4yMDMxMjUgTCA0MjIuMDMxMjUgMjc1LjE4MzU5NCBMIDQyMC4yMTA5MzggMjc5Ljk3NjU2MiBMIDQxNC40Mzc1IDI5NC42NDg0MzggTCA0MTEuNzAzMTI1IDMwMS40NDUzMTIgQyA0MTEuNTM5MDYyIDMwMS44NTU0NjkgNDExLjE5MTQwNiAzMDIuMzU5Mzc1IDQxMC45MTAxNTYgMzAyLjUwNzgxMiBDIDQxMC42MjUgMzAyLjY1NjI1IDQwOS43ODUxNTYgMzAyLjAxOTUzMSA0MDkuOTU3MDMxIDMwMS42NTIzNDQgQyA0MTEuMjAzMTI1IDI5OS4wMzkwNjIgNDEyLjMwNDY4OCAyOTYuMDg5ODQ0IDQxMy4zMzIwMzEgMjkzLjQyNTc4MSBMIDQxNS4yNSAyODguNDY4NzUgTCA0MjYuODcxMDk0IDI1OC42MjUgTCA0MzAuNDU3MDMxIDI0OC45MjE4NzUgTCA0MzMuMTAxNTYyIDI0MS45NDUzMTIgTCA0MzUuNzEwOTM4IDIzNS43NzM0MzggTCA0MzcuNzE0ODQ0IDIzMC45OTYwOTQgTCA0NDAuMDA3ODEyIDIyNC44MzU5MzggQyA0NDEuNDY4NzUgMjI3LjI3MzQzOCA0NDIuMzA0Njg4IDIyOS4xNDg0MzggNDQzLjE5NTMxMiAyMzEuNDU3MDMxIEwgNDQ0LjYxMzI4MSAyMzUuMTE3MTg4IEwgNDQ1LjUgMjM3Ljk0OTIxOSBMIDQ0Ny4yNDYwOTQgMjQyLjEzNjcxOSBMIDQ1MC41MzEyNSAyNTAuMzAwNzgxIEwgNDUxLjk0OTIxOSAyNTMuOTQ5MjE5IEwgNDU0LjI5Mjk2OSAyNTguNzU3ODEyIEwgNDU3LjQ3NjU2MiAyNjYuNzQ2MDk0IEwgNDU4LjgzMjAzMSAyNzAuMDUwNzgxIEwgNDYxLjE5MTQwNiAyNzUuMzU5Mzc1IEwgNDYyLjg2NzE4OCAyNzkuNDM3NSBDIDQ2NC4wMDM5MDYgMjgyLjE5NTMxMiA0NjQuNjI4OTA2IDI4NC45ODgyODEgNDY1LjgzNTkzOCAyODcuNzU3ODEyIEwgNDY5LjY5NTMxMiAyOTYuNjAxNTYyIEwgNDcyLjAwNzgxMiAzMDIuMzkwNjI1IEwgNDYzLjI3NzM0NCAzMDIuNDYwOTM4IEwgNDYxLjAzOTA2MiAyOTcuMTMyODEyIEwgNDU5LjUyMzQzOCAyOTMuNDkyMTg4IEwgNDU4LjE2Nzk2OSAyOTAuMzIwMzEyIEwgNDU2LjEwNTQ2OSAyODUuNDc2NTYyIEwgNDUyLjk5MjE4OCAyNzcuNzc3MzQ0IEwgNDQ5LjkxMDE1NiAyNzAuNDY0ODQ0IFogTSA0NDcuNjc5Njg4IDI2NS4yMzA0NjkgIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSJyZ2IoMzUuMjY2MTEzJSwgMTkuNDMwNTQyJSwgOS4yODAzOTYlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDkxLjg3NSAyMjguMzM5ODQ0IEMgODEuMDYyNSAyMzAuNDkyMTg4IDcyLjE4NzUgMjM5LjEwNTQ2OSA3MC4yNDIxODggMjUwLjYyMTA5NCBDIDY3LjczMDQ2OSAyNjUuNTE5NTMxIDc3Ljc3MzQzOCAyNzkuNjQwNjI1IDkyLjY2Nzk2OSAyODIuMTUyMzQ0IEMgOTcuNDcyNjU2IDI4Mi45NjA5MzggMTAyLjE5MTQwNiAyODIuNDY4NzUgMTA2LjQ2ODc1IDI4MC45Mjk2ODggQyA5Mi4yMTQ4NDQgMjc2LjE2MDE1NiA4My4zMzU5MzggMjYwLjA1MDc4MSA4Ni4yMzA0NjkgMjQyLjg2NzE4OCBDIDg3LjE0NDUzMSAyMzcuNDYwOTM4IDg5LjEyNSAyMzIuNTM5MDYyIDkxLjg3NSAyMjguMzM5ODQ0ICIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0icmdiKDk2LjQ2NjA2NCUsIDUyLjg4MDg1OSUsIDguNDY3MTAyJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA1My4yMzA0NjkgMjUxLjA0Mjk2OSBDIDQ1LjA0Mjk2OSAyNjEuODU1NDY5IDQzLjkwNjI1IDI3Ny4wMjczNDQgNTEuNTIzNDM4IDI4OS4yMDcwMzEgQyA2MS4zNzUgMzA0Ljk2NDg0NCA4Mi4xNDQ1MzEgMzA5Ljc1MzkwNiA5Ny45MDIzNDQgMjk5LjkwMjM0NCBDIDEwMi45NzY1NjIgMjk2LjcyNjU2MiAxMDYuOTE3OTY5IDI5Mi40MTc5NjkgMTA5LjU5NzY1NiAyODcuNTA3ODEyIEMgOTIuNTkzNzUgMjk0Ljc2MTcxOSA3MS4yNjU2MjUgMjg3LjE5MTQwNiA1OS45MDIzNDQgMjY5LjAxNTYyNSBDIDU2LjMyODEyNSAyNjMuMzAwNzgxIDU0LjEyODkwNiAyNTcuMTU2MjUgNTMuMjMwNDY5IDI1MS4wNDI5NjkgIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSJyZ2IoNzYuMjY5NTMxJSwgMTIuODk4MjU0JSwgMTcuMDk3NDczJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAzNC4zNTE1NjIgMzAzLjY5MTQwNiBDIDM1LjY0ODQzOCAzMjAuMzIwMzEyIDQ2Ljk5NjA5NCAzMzUuMjEwOTM4IDYzLjk0OTIxOSAzNDAuMTk1MzEyIEMgODUuODc1IDM0Ni42NDQ1MzEgMTA4Ljg5NDUzMSAzMzQuMDk3NjU2IDExNS4zNDM3NSAzMTIuMTY0MDYyIEMgMTE3LjQyNTc4MSAzMDUuMDk3NjU2IDExNy41MzEyNSAyOTcuOTE0MDYyIDExNS45ODgyODEgMjkxLjIxMDkzOCBDIDEwNi4yNjU2MjUgMzExLjc2OTUzMSA4MC40NjQ4NDQgMzIyLjIyMjY1NiA1NS4xNjc5NjkgMzE0Ljc3NzM0NCBDIDQ3LjIxMDkzOCAzMTIuNDMzNTk0IDQwLjE3MTg3NSAzMDguNTc4MTI1IDM0LjM1MTU2MiAzMDMuNjkxNDA2ICIvPjwvc3ZnPgo=" alt="LEE BAR Food Services &amp; Logistics">
@@ -206,7 +289,7 @@ h2.sec{font-family:var(--f-display);font-weight:500;font-size:1.2rem;margin:10px
         <span class="status" id="sp-rep-state" role="status"></span>
         <small>מוסיף בסוף כל גיליון רק פק"אות שעוד לא מופיעות בו, בצבע צהוב. העמודות מותאמות לפי הכותרות בקובץ. צריך להיות מחוברים עם Microsoft.</small></div>
       <div id="sum-notes" style="display:flex;flex-direction:column;gap:8px"></div>
-      <div class="wa-head"><h2 class="sec">הודעות וואטסאפ · אירועים <small style="font-size:.7rem;color:var(--muted);font-weight:400">גרסה 20.12-1</small></h2><span class="status" id="wa-count"></span></div>
+      <div class="wa-head"><h2 class="sec">הודעות וואטסאפ · אירועים <small style="font-size:.7rem;color:var(--muted);font-weight:400">גרסה 30.12-1</small></h2><span class="status" id="wa-count"></span></div>
       <div class="wa-find"><label for="wa-search">חיפוש פק"א</label><input id="wa-search" type="search" inputmode="numeric" autocomplete="off" placeholder="מספר פק&quot;א, שם או טלפון"><span class="status" id="wa-found"></span></div>
       <div class="tablebox" style="max-height:55vh"><table class="wa"><thead><tr><th>נשלח</th><th>הלקוח ענה</th><th>פק"א</th><th>תאריך</th><th>סוג אירוע בהודעה</th><th>סועדים</th><th>סטטוס בדיביסי</th><th>כתובת</th><th>איש קשר</th><th>טלפון</th><th></th></tr></thead><tbody id="wa-body"></tbody></table></div>
     </div>
@@ -506,7 +589,7 @@ function build(reportRows,multiItems,opts={}){
     const same=A.extraPhone&&A.extraPhone.replace(/\D/g,'')===r.phone.replace(/\D/g,'');
     const its=itemsByPo.get(po)||[];
     const base={po,contact:r.contact,phone:r.phone,extraName:same?'':A.extraName,extraPhone:same?'':A.extraPhone,address:A.address,addrRaw:r.addrRaw,
-      dateKey:W.key,date:W.d,hh:W.hh,mm:W.mm,ampm:W.hh==null?'':(W.hh>=eveningFrom?'ערב':'בוקר'),notes:[/^חדש/.test(clean(r.status))?'פק"א חדשה (טרם אושרה)':'',A.notes].filter(Boolean).join(' | '),isNew:/^חדש/.test(clean(r.status)),descs:its.map(i=>i.desc)};
+      dateKey:W.key,date:W.d,hh:W.hh,mm:W.mm,ampm:W.hh==null?'':(W.hh>=eveningFrom?'ערב':'בוקר'),notes:[/^חדש/.test(clean(r.status))?'פק"א חדשה (טרם אושרה)':'',A.notes].filter(Boolean).join(' | '),isNew:/^חדש/.test(clean(r.status)),descs:its.map(i=>i.desc),prods:its.map(i=>[i.desc,i.qty])};
     const cat=multiItems?categoryOf(base.descs):null;
     pos.push({po,dateKey:W.key,cat});
     if(!multiItems){rows.push({...base,h:'',I:null,J:null,K:null,P:'',flag:'nodata'});continue}
@@ -1385,13 +1468,17 @@ function coverDoc(p,withOps){
 const SP_FOLDER='https://leebarltd.sharepoint.com/:f:/s/leebar/IgDibhTtxYBDQYeL-8zK14RSAXHLyVquswwkHn2qBQl9_fk?e=eVcemR';
 const SP_FILE='army-dashboard-shared.json';
 const SP_CFG_DEFAULT={clientId:'06fe29f6-ff44-44cf-88ea-2a913646cabd',tenantId:'6b14abc0-8a0a-497c-8308-1151ee2ec242'}; // Entra app "Army Dashboard" (lee bar)
-const SH_NAMES=['waSent','waAnswered','lblPrinted'];
+const SH_NAMES=['waSent','waAnswered','lblPrinted','pkaMan','pkaPrn','pkaScan','pkaDel','pkaSt','pkaCfg'], SH_OLD=['waSent','waAnswered','lblPrinted'];
+// transport data (ליקוט ושינוע) is kept for the last days only, so the shared file stays small
+const SH_DATED=['pkaMan','pkaPrn','pkaScan','pkaDel','pkaSt'];
+function shPrune(s){const d=new Date(Date.now()-10*864e5),cut=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  SH_DATED.forEach(n=>{const x=s[n]||{};for(const k in x)if(/^\d{4}-\d{2}-\d{2}\|/.test(k)&&k.slice(0,10)<cut)delete x[k]});return s}
 const shCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem('spCfg')||'{}')}catch(e){}return {clientId:c.clientId||SP_CFG_DEFAULT.clientId,tenantId:c.tenantId||SP_CFG_DEFAULT.tenantId}};
 // local copy: {name:{key:{v,t}}}; the first time, the marks this browser already had are taken over
 let SH=(()=>{let s=null;try{s=JSON.parse(localStorage.getItem('sharedMarks')||'null')}catch(e){}
-  if(!s){s={};SH_NAMES.forEach(n=>{let m={};try{m=JSON.parse(localStorage.getItem(n)||'{}')}catch(e){}s[n]={};for(const k in m)s[n][k]={v:m[k],t:1}})}
-  SH_NAMES.forEach(n=>{s[n]=s[n]||{}});return s})();
-const shKeep=()=>{try{localStorage.setItem('sharedMarks',JSON.stringify(SH));SH_NAMES.forEach(n=>localStorage.setItem(n,JSON.stringify(shLoad(n))))}catch(e){}};
+  if(!s){s={};SH_OLD.forEach(n=>{let m={};try{m=JSON.parse(localStorage.getItem(n)||'{}')}catch(e){}s[n]={};for(const k in m)s[n][k]={v:m[k],t:1}})}
+  SH_NAMES.forEach(n=>{s[n]=s[n]||{}});return shPrune(s)})();
+const shKeep=()=>{try{localStorage.setItem('sharedMarks',JSON.stringify(SH));SH_OLD.forEach(n=>localStorage.setItem(n,JSON.stringify(shLoad(n))))}catch(e){}};
 function shLoad(n){const o={},s=SH[n]||{};for(const k in s)if(s[k].v!=null)o[k]=s[k].v;return o}
 function shSave(n,m){
   const s=SH[n]=SH[n]||{},t=Date.now();let ch=false;
@@ -1400,7 +1487,7 @@ function shSave(n,m){
   if(ch){shKeep();spPushSoon()}
 }
 function shMerge(a,b){const o={};SH_NAMES.forEach(n=>{const x=a[n]||{},y=b[n]||{},r=o[n]={};
-  for(const k in x)r[k]=x[k];for(const k in y)if(!r[k]||(y[k].t||0)>(r[k].t||0))r[k]=y[k]});return o}
+  for(const k in x)r[k]=x[k];for(const k in y)if(!r[k]||(y[k].t||0)>(r[k].t||0))r[k]=y[k]});return shPrune(o)}
 
 let spApp=null,spAcct=null,spLoc=null,spTag=null,spBusy=false,spDirty=false,spTimer=null,spErr='',spLast=0;
 const spOk=()=>/^https:$/.test(location.protocol)||/^localhost$|^127\./.test(location.hostname);
@@ -1463,7 +1550,7 @@ async function spSync(){
   if(spDirty&&!spErr)spPushSoon();
 }
 function spPushSoon(){spDirty=true;if(!spAcct)return;clearTimeout(spTimer);spTimer=setTimeout(spSync,1200)}
-function spRedraw(){try{if(typeof sumRes!=='undefined'&&sumRes){renderWa();renderLabels()}}catch(e){}}
+function spRedraw(){try{if(typeof sumRes!=='undefined'&&sumRes){renderWa();renderLabels()}}catch(e){}try{if(typeof trRender==='function')trRender()}catch(e){}}
 function spShow(){
   const st=document.getElementById('sp-state'),bi=document.getElementById('sp-in'),bo=document.getElementById('sp-out'),bn=document.getElementById('sp-now'),cf=document.getElementById('sp-cfg');
   if(!st)return;const c=shCfg(),p2=x=>String(x).padStart(2,'0');
@@ -1477,7 +1564,7 @@ function spShow(){
   st.style.color=spErr?'var(--danger,#b42318)':'';
 }
 async function spStart(){
-  spShow();if(!spOk())return;
+  spShow();try{if(typeof trRender==='function')trRender()}catch(e){}if(!spOk())return;
   try{if(!(await spInit()))return}catch(e){spErr='לא ניתן לטעון את ההתחברות של Microsoft';spShow();return}
   spShow();if(spAcct)spSync();
 }
@@ -1862,22 +1949,34 @@ function labelJobs(days){
   for(const j of jobs){if(!rl.has(j.dateKey))rl.set(j.dateKey,routeLinesMap(j.dateKey));const m=rl.get(j.dateKey);if(m&&m.has(j.po)){j.line=m.get(j.po).line;j.driver=m.get(j.po).driver}}
   const t=j=>(j.hh??99)*60+(j.mm??0);
   jobs.forEach((j,i)=>j.seq=i);
-  return jobs.sort((a,b)=>(a.dateKey<b.dateKey?-1:a.dateKey>b.dateKey?1:0)||LBL_CATS.indexOf(a.cat)-LBL_CATS.indexOf(b.cat)||t(a)-t(b)||String(a.address).localeCompare(String(b.address),'he')||a.po.localeCompare(b.po)||a.seq-b.seq);
+  jobs.sort((a,b)=>(a.dateKey<b.dateKey?-1:a.dateKey>b.dateKey?1:0)||LBL_CATS.indexOf(a.cat)-LBL_CATS.indexOf(b.cat)||t(a)-t(b)||String(a.address).localeCompare(String(b.address),'he')||a.po.localeCompare(b.po)||a.seq-b.seq);
+  // packages (ליקוט לפי פק"א): every label of the regular print is one package, numbered 1..N per PO and delivery day in this order;
+  // a גחנון PO is one package (its 2 labels are the same package). Shipping / report copies are not packages
+  const cnt=new Map();
+  for(const j of jobs){const k=j.dateKey+'|'+j.po,c=cnt.get(k)||0;j.pkN=j.fmt==='jach'?1:Math.max(1,j.n);j.pk0=c+1;cnt.set(k,c+j.pkN)}
+  for(const j of jobs)j.pkT=cnt.get(j.dateKey+'|'+j.po);
+  return jobs;
 }
 // side margins are narrower than the template's so columns A-B always fit one page width (yarin: the cut fell between A and B); scale stays 54 so the label keeps its size
 // Excel allows about 1000 manual page breaks per sheet, so a long day continues on the next sheet
 const LBL_PER_SHEET=1000;
-function labelSheetXml(labels){
+function labelSheetXml(labels,opt={}){
   const X=[],A=[],M=[];
   labels.forEach((j,b)=>{
     const o=b*19, R=n=>n+o;
     const row=(n,cells,ht)=>X.push(`<row r="${R(n)}"${ht?` ht="${ht}" customHeight="1"`:''}>${cells.join('')}</row>`);
     const L=(n,lab,v,st,ht)=>row(n,[cellXml('A'+R(n),lab,19),cellXml('B'+R(n),v,st)],ht);
-    row(1,[cellXml('A'+R(1),' ',18)]);
+    row(1,[cellXml('A'+R(1),' ',18)],opt.bc?8:0);row(2,[],opt.bc?58:0);
+    // barcode across A-B at the top: PO + package number (package labels) or the PO alone (copies)
+    if(opt.bc){const code=j.pkNo?pkCode(j.po,j.pkNo):String(j.po),rid='rId'+(1+opt.bc.use(code,pkHuman(j.po,j.pkNo))),z=opt.bc.size(code,290);A.push(bcAnchor(100000+b,rid,o+1,1.5,8.75,z.cx,z.cy,[58,26.25,26.25],[153.75,153.75,153.75]))}
     // line (קו) from the delivery routes, right above מס פק"א (yarin's photo); rows must stay in ascending order or Excel drops them
     if(j.line)row(3,[cellXml('A'+R(3),j.line,21),cellXml('B'+R(3),j.driver?'נהג: '+j.driver:'',21)]);
-    const po=j.labelPo||j.po;L(4,'מס פק"א:',/^\d+$/.test(po)?Number(po):po,20);
-    row(5,[cellXml('A'+R(5),'',21),cellXml('B'+R(5),'',21)]);
+    const po=j.labelPo||j.po;
+    if(opt.big){row(4,[cellXml('A'+R(4),'פק"א '+po,opt.big),cellXml('B'+R(4),'',opt.big)],46);M.push('A'+R(4)+':B'+R(4))}
+    else L(4,'מס פק"א:',/^\d+$/.test(po)?Number(po):po,20);
+    if(j.pkNo)L(5,'אריזה:',j.pkNo+' / '+j.pkT,20);
+    else if(opt.bc&&j.pkT)L(5,'אריזות בפק"א:',j.pkT,22);
+    else row(5,[cellXml('A'+R(5),'',21),cellXml('B'+R(5),'',21)]);
     L(6,'שם לקוח:',j.contact,22);L(7,'מס טלפון:',j.phone,23);L(8,'כתובת:',j.address,22,78.75);L(9,'סוג מנה:',j.type,22);
     const RL=j.rowLabels||['בשרי:','טיבעוני:','אלרגניים:'];
     L(10,RL[0],j.I,22);L(11,RL[1],j.J,22);L(12,RL[2],j.K,22);L(13,'סה"כ מנות:',j.tot,22);
@@ -1899,27 +1998,33 @@ function labelSheetXml(labels){
 <xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">${A.join('')}</xdr:wsDr>`;
   return {sheet,drawing};
 }
-function buildLabelsXlsx(jobs,keepFmt){
+function buildLabelsXlsx(jobs,keepFmt,copy){
   if(!keepFmt)jobs=jobs.filter(j=>!j.fmt); // תפזורת labels have their own formats and are printed directly
-  const all=jobs.flatMap(j=>Array.from({length:j.n},()=>j)), parts=[];
+  // package labels carry "אריזה X / Y" and the package barcode; copies (shipping, report) the PO barcode
+  const all=expandPk(jobs,copy), parts=[];
   for(let i=0;i<all.length;i+=LBL_PER_SHEET)parts.push(all.slice(i,i+LBL_PER_SHEET));
-  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), printer=b64(LABEL_TPL.printer);
+  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), printer=b64(LABEL_TPL.printer), ST=lblStyles(), bc=bcBook();
   const R='http://schemas.openxmlformats.org/officeDocument/2006/relationships', RELS=x=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${x}</Relationships>`;
-  const files=[], n=parts.length;
+  const files=[], n=parts.length, pick=!copy&&all.some(l=>l.pkNo);
   const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView/></bookViews><sheets>${parts.map((_,i)=>`<sheet name="מדבקות${i?' '+(i+1):''}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029"/></workbook>`;
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView/></bookViews><sheets>${parts.map((_,i)=>`<sheet name="מדבקות${i?' '+(i+1):''}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}${pick?`<sheet name="רשימת ליקוט" sheetId="${n+1}" r:id="rId${n+3}"/>`:''}</sheets><calcPr calcId="191029"/></workbook>`;
   const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="bin" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.printerSettings"/><Default Extension="png" ContentType="image/png"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${parts.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/drawings/drawing${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>`).join('')}<Override PartName="/xl/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="bin" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.printerSettings"/><Default Extension="png" ContentType="image/png"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${parts.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/drawings/drawing${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>`).join('')}${pick?`<Override PartName="/xl/worksheets/sheet${n+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`:''}<Override PartName="/xl/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
   files.push(['[Content_Types].xml',ct],['_rels/.rels',RELS(`<Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/>`)],['xl/workbook.xml',wb],
-    ['xl/_rels/workbook.xml.rels',RELS(parts.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${n+1}" Type="${R}/theme" Target="theme/theme1.xml"/><Relationship Id="rId${n+2}" Type="${R}/styles" Target="styles.xml"/>`)],
-    ['xl/styles.xml',LABEL_TPL.styles],['xl/theme/theme1.xml',LABEL_TPL.theme],['xl/media/logo.png',b64(LABEL_TPL.logo)]);
+    ['xl/_rels/workbook.xml.rels',RELS(parts.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${n+1}" Type="${R}/theme" Target="theme/theme1.xml"/><Relationship Id="rId${n+2}" Type="${R}/styles" Target="styles.xml"/>`+(pick?`<Relationship Id="rId${n+3}" Type="${R}/worksheet" Target="worksheets/sheet${n+1}.xml"/>`:''))],
+    ['xl/styles.xml',ST.styles],['xl/theme/theme1.xml',LABEL_TPL.theme],['xl/media/logo.png',b64(LABEL_TPL.logo)]);
   parts.forEach((p,i)=>{
-    const x=labelSheetXml(p);
+    const x=labelSheetXml(p,{bc,big:ST.big});
+    // the barcode images this sheet uses (rId2.. = bc1..)
+    const used=[...new Set((x.drawing.match(/r:embed="rId(\d+)"/g)||[]).map(m=>+m.match(/\d+/)[0]).filter(v=>v>1))];
     files.push(['xl/worksheets/sheet'+(i+1)+'.xml',x.sheet],['xl/drawings/drawing'+(i+1)+'.xml',x.drawing],['xl/printerSettings/printerSettings'+(i+1)+'.bin',printer],
       ['xl/worksheets/_rels/sheet'+(i+1)+'.xml.rels',RELS(`<Relationship Id="rId1" Type="${R}/printerSettings" Target="../printerSettings/printerSettings${i+1}.bin"/><Relationship Id="rId2" Type="${R}/drawing" Target="../drawings/drawing${i+1}.xml"/>`)],
-      ['xl/drawings/_rels/drawing'+(i+1)+'.xml.rels',RELS(`<Relationship Id="rId1" Type="${R}/image" Target="../media/logo.png"/>`)]);
+      ['xl/drawings/_rels/drawing'+(i+1)+'.xml.rels',RELS(`<Relationship Id="rId1" Type="${R}/image" Target="../media/logo.png"/>`+used.map(v=>`<Relationship Id="rId${v}" Type="${R}/image" Target="../media/bc${v-1}.png"/>`).join(''))]);
   });
+  files.push(...bc.media());
+  if(pick)files.push(['xl/worksheets/sheet'+(n+1)+'.xml',pickSheetXml(all,ST.pick)]);
+  if(!copy)pkaPrinted(all);
   return zipStore(files);
 }
 function labelsName(days){
@@ -1935,7 +2040,7 @@ function markPrinted(jobs){const m=lblLoad(),t=Date.now();jobs.forEach(j=>m[lblI
 function printLabels(jobs,name,ship,noMark){
   if(!jobs.length)return;
   const taf=jobs.some(j=>j.fmt==='taf');
-  saveFiles([{name,blob:new Blob([taf?buildTafXlsx(jobs,ship):buildLabelsXlsx(jobs)],{type:XMIME})}]);
+  saveFiles([{name,blob:new Blob([taf?buildTafXlsx(jobs,ship,noMark):buildLabelsXlsx(jobs,false,ship||noMark)],{type:XMIME})}]);
   if(!ship&&!noMark)markPrinted(jobs);
 }
 const lblDayName=pre=>{const d=lblDays();return d.length?labelsName(d).replace(/^מדבקות/,pre):pre+'.xlsx'};
@@ -1961,7 +2066,12 @@ function renderLabelRows(tb,jobs,empty,taf){
     const td=document.createElement('td');td.style.whiteSpace='nowrap';
     const q=document.createElement('input');q.type='number';q.min='1';q.value=j.n;q.style.cssText='width:64px;height:auto;font:inherit;padding:3px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)';q.setAttribute('aria-label','כמות מדבקות להדפסה '+j.po);
     const pre=(taf?'מדבקות מטבח תפזורת ':'מדבקות ')+j.po+(j.labelPo?' המשך':'');
-    td.append(q,btn('הדפסה',()=>{const n=Math.max(1,Math.round(+q.value||0));printLabels([{...j,n}],pre+' x'+n+'.xlsx')}),btn('מדבקה אחת',()=>printLabels([{...j,n:1}],pre+' x1.xlsx')));
+    td.append(q,btn('הדפסה',()=>{const n=Math.max(1,Math.round(+q.value||0));printLabels([{...j,n}],pre+' x'+n+'.xlsx')}));
+    // one label again: the package to reprint (a reprint is the same package, it never adds one to the picking)
+    let pk=null;
+    if(j.pkN>1){pk=document.createElement('select');pk.style.cssText='margin-inline-start:6px;font:inherit;padding:3px 4px';pk.setAttribute('aria-label','איזו אריזה להדפיס שוב');
+      for(let x=0;x<j.pkN;x++){const o=document.createElement('option');o.value=j.pk0+x;o.textContent='אריזה '+(j.pk0+x)+'/'+j.pkT;pk.appendChild(o)}td.append(pk)}
+    td.append(btn('מדבקה אחת',()=>{const no=pk?+pk.value:j.pk0;printLabels([{...j,n:1,pk0:no,pkN:1}],pre+' x1.xlsx')}));
     if(taf)td.append(btn('שילוח (2)',()=>printLabels([{...j,n:2}],'מדבקות שילוח תפזורת '+j.po+'.xlsx',true)));
     tr.appendChild(td);
     if(done[id])tr.classList.add('sent');
@@ -1984,6 +2094,7 @@ function renderLabels(){
   $('btn-lbl').disabled=$('btn-ship').disabled=$('btn-rep').disabled=!jobs.length;
   $('btn-taf-print').disabled=$('btn-taf-ship').disabled=$('btn-taf-rep').disabled=!taf.length;
   lblFilter('lbl');lblFilter('taf');
+  try{pkaPublish()}catch(e){console.error(e)}
 }
 // PO search over a label table (yarin): rows whose text has the typed digits or words stay visible
 function lblFilter(pre){
@@ -2009,11 +2120,18 @@ function tafValues(j,ship){
     A17:'סלטים 5 סוגים (ק"ג):',B17:3,C17:k.sal/3,D17:k.sal,E17:k.g.sal,A18:'תאריך:',D18:dt,A19:'שעת אספקה:',D19:tm,
     A20:'קרטונים חמים :',D20:k.hot,A21:'קרטון סלטים :',D21:k.saladCart,A22:'הערות למטבח:',D22:j.notes,D24:'עופות מהדרין',D25:'בקר חלק'};
 }
-function tafSheetXml(labels,ship){
+function tafSheetXml(labels,ship,opt={}){
   const T=ship?TAF_TPL.s:TAF_TPL.k, N=ship?29:26, X=[], M=[], A=[];
   labels.forEach((j,b)=>{
     const o=b*N, v=tafValues(j,ship);
-    for(const [r,ht,cells] of T.rows)X.push(`<row r="${r+o}"${ht?` ht="${ht}" customHeight="1"`:''}>${cells.map(([c,s])=>cellXml(c+(r+o),v[c+r]??'',s)).join('')}</row>`);
+    // ליקוט לפי פק"א: kitchen label = package (barcode PO + package, "אריזה X / Y", big PO); shipping label = PO barcode
+    for(const [r,ht,cells] of T.rows){
+      if(!ship&&r===5&&opt.big){X.push(`<row r="${5+o}" ht="54" customHeight="1">${'ABCDE'.split('').map(c=>cellXml(c+(5+o),c==='A'?'פק"א '+j.po:'',opt.big)).join('')}</row>`);M.push(`A${5+o}:E${5+o}`)}
+      else X.push(`<row r="${r+o}"${ht?` ht="${ht}" customHeight="1"`:''}>${cells.map(([c,s])=>cellXml(c+(r+o),v[c+r]??'',s)).join('')}</row>`);
+      if(!ship&&r===5&&j.pkNo)X.push(`<row r="${6+o}">${cellXml('A'+(6+o),'אריזה:',32)}${cellXml('D'+(6+o),j.pkNo+' / '+j.pkT,opt.big||32)}</row>`);
+    }
+    if(opt.bc){const code=j.pkNo?pkCode(j.po,j.pkNo):String(j.po),rid='rId'+(1+opt.bc.use(code,pkHuman(j.po,j.pkNo))),z=opt.bc.size(code,ship?250:300);
+      A.push(ship?bcAnchor(100000+b,rid,2+o,0,7.5,z.cx,z.cy,[23.25,23.25,23.25],[157.5,184.5,50]):bcAnchor(100000+b,rid,o+1,4,30,z.cx,z.cy,[27.75,27.75,27.75],[188,0,0,133.5,40,150]))}
     if(ship)M.push(`A${5+o}:B${5+o}`);
     else{
       M.push(`A${23+o}:D${23+o}`,`A${24+o}:A${25+o}`);
@@ -2027,31 +2145,34 @@ function tafSheetXml(labels,ship){
 <sheetViews><sheetView rightToLeft="1" view="pageBreakPreview" zoomScale="60" zoomScaleNormal="100" workbookViewId="0"/></sheetViews>
 <sheetFormatPr ${ship?'':'defaultColWidth="26.625" '}defaultRowHeight="${ship?23.25:27.75}"/>${T.cols}<sheetData>${X.join('')}</sheetData>
 <mergeCells count="${M.length}">${M.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>
-<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/><pageSetup paperSize="9" scale="${ship?47:39}" orientation="portrait" r:id="rId1"/>${brk.length?`<rowBreaks count="${brk.length}" manualBreakCount="${brk.length}">${brk.join('')}</rowBreaks>`:''}<colBreaks count="1" manualBreakCount="1"><brk id="${ship?2:5}" max="1048575" man="1"/></colBreaks>${ship?'':'<drawing r:id="rId2"/>'}</worksheet>`;
+<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/><pageSetup paperSize="9" scale="${ship?47:39}" orientation="portrait" r:id="rId1"/>${brk.length?`<rowBreaks count="${brk.length}" manualBreakCount="${brk.length}">${brk.join('')}</rowBreaks>`:''}<colBreaks count="1" manualBreakCount="1"><brk id="${ship?2:5}" max="1048575" man="1"/></colBreaks><drawing r:id="rId2"/></worksheet>`;
   const drawing=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">${A.join('')}</xdr:wsDr>`;
   return {sheet,drawing};
 }
-function buildTafXlsx(jobs,ship){
-  const all=jobs.filter(j=>j.fmt==='taf').flatMap(j=>Array.from({length:j.n},()=>j)), parts=[];
+function buildTafXlsx(jobs,ship,copy){
+  const all=expandPk(jobs.filter(j=>j.fmt==='taf'),ship||copy), parts=[];
   for(let i=0;i<all.length;i+=LBL_PER_SHEET)parts.push(all.slice(i,i+LBL_PER_SHEET));
-  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), printer=b64((ship?TAF_TPL.s:TAF_TPL.k).pr), name=ship?'מדבקות שילוח':'מדבקות מטבח';
+  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), printer=b64((ship?TAF_TPL.s:TAF_TPL.k).pr), name=ship?'מדבקות שילוח':'מדבקות מטבח', ST=tafStyles(), bc=bcBook();
   const R='http://schemas.openxmlformats.org/officeDocument/2006/relationships', RELS=x=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${x}</Relationships>`, n=parts.length;
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${x}</Relationships>`, n=parts.length, pick=!ship&&!copy&&all.some(l=>l.pkNo);
   const files=[['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="bin" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.printerSettings"/><Default Extension="png" ContentType="image/png"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${parts.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>${ship?'':`<Override PartName="/xl/drawings/drawing${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>`}`).join('')}<Override PartName="/xl/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="bin" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.printerSettings"/><Default Extension="png" ContentType="image/png"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${parts.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/drawings/drawing${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>`).join('')}${pick?`<Override PartName="/xl/worksheets/sheet${n+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`:''}<Override PartName="/xl/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
     ['_rels/.rels',RELS(`<Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/>`)],
     ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView/></bookViews><sheets>${parts.map((_,i)=>`<sheet name="${name}${i?' '+(i+1):''}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029"/></workbook>`],
-    ['xl/_rels/workbook.xml.rels',RELS(parts.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${n+1}" Type="${R}/theme" Target="theme/theme1.xml"/><Relationship Id="rId${n+2}" Type="${R}/styles" Target="styles.xml"/>`)],
-    ['xl/styles.xml',TAF_TPL.styles],['xl/theme/theme1.xml',TAF_TPL.theme]];
-  if(!ship)files.push(['xl/media/logo.png',b64(LABEL_TPL.logo)]);
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView/></bookViews><sheets>${parts.map((_,i)=>`<sheet name="${name}${i?' '+(i+1):''}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}${pick?`<sheet name="רשימת ליקוט" sheetId="${n+1}" r:id="rId${n+3}"/>`:''}</sheets><calcPr calcId="191029"/></workbook>`],
+    ['xl/_rels/workbook.xml.rels',RELS(parts.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${n+1}" Type="${R}/theme" Target="theme/theme1.xml"/><Relationship Id="rId${n+2}" Type="${R}/styles" Target="styles.xml"/>`+(pick?`<Relationship Id="rId${n+3}" Type="${R}/worksheet" Target="worksheets/sheet${n+1}.xml"/>`:''))],
+    ['xl/styles.xml',ST.styles],['xl/theme/theme1.xml',TAF_TPL.theme],['xl/media/logo.png',b64(LABEL_TPL.logo)]];
   parts.forEach((p,i)=>{
-    const x=tafSheetXml(p,ship);
+    const x=tafSheetXml(p,ship,{bc,big:ST.big});
+    const used=[...new Set((x.drawing.match(/r:embed="rId(\d+)"/g)||[]).map(m=>+m.match(/\d+/)[0]).filter(v=>v>1))];
     files.push(['xl/worksheets/sheet'+(i+1)+'.xml',x.sheet],['xl/printerSettings/printerSettings'+(i+1)+'.bin',printer],
-      ['xl/worksheets/_rels/sheet'+(i+1)+'.xml.rels',RELS(`<Relationship Id="rId1" Type="${R}/printerSettings" Target="../printerSettings/printerSettings${i+1}.bin"/>`+(ship?'':`<Relationship Id="rId2" Type="${R}/drawing" Target="../drawings/drawing${i+1}.xml"/>`))]);
-    if(!ship)files.push(['xl/drawings/drawing'+(i+1)+'.xml',x.drawing],['xl/drawings/_rels/drawing'+(i+1)+'.xml.rels',RELS(`<Relationship Id="rId1" Type="${R}/image" Target="../media/logo.png"/>`)]);
+      ['xl/worksheets/_rels/sheet'+(i+1)+'.xml.rels',RELS(`<Relationship Id="rId1" Type="${R}/printerSettings" Target="../printerSettings/printerSettings${i+1}.bin"/><Relationship Id="rId2" Type="${R}/drawing" Target="../drawings/drawing${i+1}.xml"/>`)],
+      ['xl/drawings/drawing'+(i+1)+'.xml',x.drawing],['xl/drawings/_rels/drawing'+(i+1)+'.xml.rels',RELS(`<Relationship Id="rId1" Type="${R}/image" Target="../media/logo.png"/>`+used.map(v=>`<Relationship Id="rId${v}" Type="${R}/image" Target="../media/bc${v-1}.png"/>`).join(''))]);
   });
+  files.push(...bc.media());
+  if(pick)files.push(['xl/worksheets/sheet'+(n+1)+'.xml',pickSheetXml(all,ST.pick)]);
+  if(!ship&&!copy)pkaPrinted(all);
   return zipStore(files);
 }
 const LABEL_TPL={"styles": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2 xr\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\" xmlns:xr=\"http://schemas.microsoft.com/office/spreadsheetml/2014/revision\"><numFmts count=\"1\"><numFmt numFmtId=\"164\" formatCode=\"_(* #,##0_);_(* \\(#,##0\\);_(* &quot;-&quot;_);_(@_)\"/></numFmts><fonts count=\"18\" x14ac:knownFonts=\"1\"><font><sz val=\"11\"/><color theme=\"1\"/><name val=\"Arial\"/><family val=\"2\"/><charset val=\"177\"/><scheme val=\"minor\"/></font><font><sz val=\"11\"/><color theme=\"1\"/><name val=\"Arial\"/><family val=\"2\"/><charset val=\"177\"/><scheme val=\"minor\"/></font><font><sz val=\"11\"/><color rgb=\"FF000000\"/><name val=\"David\"/><family val=\"2\"/></font><font><b/><sz val=\"11\"/><color rgb=\"FF000000\"/><name val=\"David\"/><family val=\"2\"/></font><font><sz val=\"11\"/><color theme=\"1\"/><name val=\"David\"/><family val=\"2\"/></font><font><b/><sz val=\"12\"/><color rgb=\"FF000000\"/><name val=\"David\"/><family val=\"2\"/></font><font><b/><sz val=\"14\"/><color rgb=\"FF000000\"/><name val=\"David\"/><family val=\"2\"/></font><font><b/><sz val=\"15\"/><color rgb=\"FF000000\"/><name val=\"David\"/><family val=\"2\"/></font><font><sz val=\"15\"/><color rgb=\"FF000000\"/><name val=\"David\"/><family val=\"2\"/></font><font><b/><sz val=\"11\"/><color rgb=\"FFFFFFFF\"/><name val=\"David\"/><family val=\"2\"/></font><font><sz val=\"20\"/><color theme=\"1\"/><name val=\"David\"/><family val=\"2\"/></font><font><b/><sz val=\"20\"/><color theme=\"1\"/><name val=\"David\"/><family val=\"2\"/></font><font><b/><sz val=\"20\"/><color rgb=\"FF000000\"/><name val=\"David\"/><family val=\"2\"/></font><font><sz val=\"11\"/><color rgb=\"FF000000\"/><name val=\"Arial\"/><family val=\"2\"/><charset val=\"177\"/><scheme val=\"minor\"/></font><font><sz val=\"11\"/><color rgb=\"FF000000\"/><name val=\"Arial\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><sz val=\"11\"/><color rgb=\"FF000000\"/><name val=\"Arial\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><b/><sz val=\"11\"/><color rgb=\"FF000000\"/><name val=\"Arial\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><sz val=\"11\"/><name val=\"Arial\"/><family val=\"2\"/><scheme val=\"minor\"/></font></fonts><fills count=\"11\"><fill><patternFill patternType=\"none\"/></fill><fill><patternFill patternType=\"gray125\"/></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFD9D9D9\"/><bgColor rgb=\"FF000000\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFFFFF00\"/><bgColor rgb=\"FF000000\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFFFFFFF\"/><bgColor rgb=\"FF000000\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFF7C7AC\"/><bgColor rgb=\"FF000000\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF156082\"/><bgColor rgb=\"FF156082\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFC0E6F5\"/><bgColor rgb=\"FFC0E6F5\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF92D050\"/><bgColor rgb=\"FF000000\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF000000\"/><bgColor rgb=\"FF000000\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor rgb=\"FFD9E1F2\"/><bgColor rgb=\"FFD9E1F2\"/></patternFill></fill></fills><borders count=\"13\"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style=\"thin\"><color indexed=\"64\"/></left><right style=\"thin\"><color indexed=\"64\"/></right><top style=\"thin\"><color indexed=\"64\"/></top><bottom style=\"thin\"><color indexed=\"64\"/></bottom><diagonal/></border><border><left style=\"thin\"><color rgb=\"FF000000\"/></left><right style=\"thin\"><color rgb=\"FF000000\"/></right><top style=\"thin\"><color rgb=\"FF000000\"/></top><bottom style=\"thin\"><color rgb=\"FF000000\"/></bottom><diagonal/></border><border><left/><right/><top/><bottom style=\"thin\"><color rgb=\"FF000000\"/></bottom><diagonal/></border><border><left/><right style=\"thin\"><color indexed=\"64\"/></right><top style=\"thin\"><color indexed=\"64\"/></top><bottom style=\"thin\"><color indexed=\"64\"/></bottom><diagonal/></border><border><left/><right/><top style=\"thin\"><color indexed=\"64\"/></top><bottom style=\"thin\"><color indexed=\"64\"/></bottom><diagonal/></border><border><left style=\"thin\"><color indexed=\"64\"/></left><right style=\"thin\"><color indexed=\"64\"/></right><top style=\"thin\"><color indexed=\"64\"/></top><bottom/><diagonal/></border><border><left style=\"thin\"><color indexed=\"64\"/></left><right style=\"thin\"><color indexed=\"64\"/></right><top/><bottom style=\"thin\"><color indexed=\"64\"/></bottom><diagonal/></border><border><left/><right/><top style=\"thin\"><color rgb=\"FF44B3E1\"/></top><bottom style=\"thin\"><color rgb=\"FF44B3E1\"/></bottom><diagonal/></border><border><left style=\"thin\"><color rgb=\"FF000000\"/></left><right style=\"thin\"><color rgb=\"FF000000\"/></right><top/><bottom style=\"thin\"><color rgb=\"FF000000\"/></bottom><diagonal/></border><border><left style=\"medium\"><color indexed=\"64\"/></left><right style=\"medium\"><color indexed=\"64\"/></right><top style=\"medium\"><color indexed=\"64\"/></top><bottom style=\"medium\"><color indexed=\"64\"/></bottom><diagonal/></border><border><left/><right/><top/><bottom style=\"thin\"><color rgb=\"FF8EA9DB\"/></bottom><diagonal/></border><border><left/><right/><top style=\"thin\"><color rgb=\"FF8EA9DB\"/></top><bottom/><diagonal/></border></borders><cellStyleXfs count=\"2\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/><xf numFmtId=\"164\" fontId=\"1\" fillId=\"0\" borderId=\"0\" applyFont=\"0\" applyFill=\"0\" applyBorder=\"0\" applyAlignment=\"0\" applyProtection=\"0\"/></cellStyleXfs><cellXfs count=\"80\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\"/><xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"4\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\"/><xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"2\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"2\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"3\" fillId=\"0\" borderId=\"1\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"3\" fillId=\"0\" borderId=\"6\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"2\" fillId=\"4\" borderId=\"2\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"3\" fillId=\"0\" borderId=\"7\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"8\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"2\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"3\" fillId=\"0\" borderId=\"9\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"7\" fillId=\"5\" borderId=\"2\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"9\" fillId=\"6\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"9\" fillId=\"6\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"2\"/></xf><xf numFmtId=\"164\" fontId=\"2\" fillId=\"0\" borderId=\"1\" xfId=\"1\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"164\" fontId=\"8\" fillId=\"5\" borderId=\"2\" xfId=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"10\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"11\" fillId=\"0\" borderId=\"1\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"12\" fillId=\"0\" borderId=\"2\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"11\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"12\" fillId=\"0\" borderId=\"1\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"12\" fillId=\"0\" borderId=\"1\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\" readingOrder=\"1\"/></xf><xf numFmtId=\"14\" fontId=\"11\" fillId=\"0\" borderId=\"1\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf numFmtId=\"20\" fontId=\"11\" fillId=\"0\" borderId=\"1\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"11\" fillId=\"0\" borderId=\"6\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"11\" fillId=\"0\" borderId=\"10\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"14\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"14\" fontId=\"13\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"21\" fontId=\"13\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"14\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"14\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"2\"/></xf><xf numFmtId=\"14\" fontId=\"13\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"1\"/></xf><xf numFmtId=\"20\" fontId=\"14\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"15\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"15\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"2\"/></xf><xf numFmtId=\"20\" fontId=\"13\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyAlignment=\"1\"><alignment readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"7\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"7\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"14\" fillId=\"7\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"7\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"14\" fontId=\"13\" fillId=\"7\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"21\" fontId=\"13\" fillId=\"7\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"7\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"9\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"16\" fillId=\"7\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"21\" fontId=\"13\" fillId=\"3\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"10\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"10\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"10\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"14\" fontId=\"13\" fillId=\"10\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"10\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"16\" fillId=\"0\" borderId=\"11\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"14\" fillId=\"10\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"21\" fontId=\"13\" fillId=\"10\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"13\" fillId=\"8\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyAlignment=\"1\"><alignment horizontal=\"center\"/></xf><xf numFmtId=\"0\" fontId=\"17\" fillId=\"10\" borderId=\"12\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"14\" fontId=\"17\" fillId=\"10\" borderId=\"12\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"20\" fontId=\"17\" fillId=\"10\" borderId=\"12\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"17\" fillId=\"0\" borderId=\"12\" xfId=\"0\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"20\" fontId=\"17\" fillId=\"0\" borderId=\"12\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"14\" fontId=\"17\" fillId=\"0\" borderId=\"12\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"17\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"14\" fontId=\"17\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"20\" fontId=\"17\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"0\" fontId=\"17\" fillId=\"8\" borderId=\"12\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"2\" fillId=\"2\" borderId=\"3\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"3\" fillId=\"3\" borderId=\"5\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"3\" fillId=\"3\" borderId=\"4\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" readingOrder=\"2\"/></xf><xf numFmtId=\"0\" fontId=\"17\" fillId=\"10\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"14\" fontId=\"17\" fillId=\"10\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf><xf numFmtId=\"20\" fontId=\"17\" fillId=\"10\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" readingOrder=\"1\"/></xf></cellXfs><cellStyles count=\"2\"><cellStyle name=\"Normal\" xfId=\"0\" builtinId=\"0\"/><cellStyle name=\"פסיק [0]\" xfId=\"1\" builtinId=\"6\"/></cellStyles><dxfs count=\"0\"/><tableStyles count=\"0\" defaultTableStyle=\"TableStyleMedium2\" defaultPivotStyle=\"PivotStyleLight16\"/><extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst></styleSheet>", "theme": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<a:theme xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" name=\"ערכת נושא Office\"><a:themeElements><a:clrScheme name=\"Office\"><a:dk1><a:sysClr val=\"windowText\" lastClr=\"000000\"/></a:dk1><a:lt1><a:sysClr val=\"window\" lastClr=\"FFFFFF\"/></a:lt1><a:dk2><a:srgbClr val=\"0E2841\"/></a:dk2><a:lt2><a:srgbClr val=\"E8E8E8\"/></a:lt2><a:accent1><a:srgbClr val=\"156082\"/></a:accent1><a:accent2><a:srgbClr val=\"E97132\"/></a:accent2><a:accent3><a:srgbClr val=\"196B24\"/></a:accent3><a:accent4><a:srgbClr val=\"0F9ED5\"/></a:accent4><a:accent5><a:srgbClr val=\"A02B93\"/></a:accent5><a:accent6><a:srgbClr val=\"4EA72E\"/></a:accent6><a:hlink><a:srgbClr val=\"467886\"/></a:hlink><a:folHlink><a:srgbClr val=\"96607D\"/></a:folHlink></a:clrScheme><a:fontScheme name=\"Office\"><a:majorFont><a:latin typeface=\"Aptos Display\" panose=\"02110004020202020204\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/><a:font script=\"Jpan\" typeface=\"游ゴシック Light\"/><a:font script=\"Hang\" typeface=\"맑은 고딕\"/><a:font script=\"Hans\" typeface=\"等线 Light\"/><a:font script=\"Hant\" typeface=\"新細明體\"/><a:font script=\"Arab\" typeface=\"Times New Roman\"/><a:font script=\"Hebr\" typeface=\"Times New Roman\"/><a:font script=\"Thai\" typeface=\"Tahoma\"/><a:font script=\"Ethi\" typeface=\"Nyala\"/><a:font script=\"Beng\" typeface=\"Vrinda\"/><a:font script=\"Gujr\" typeface=\"Shruti\"/><a:font script=\"Khmr\" typeface=\"MoolBoran\"/><a:font script=\"Knda\" typeface=\"Tunga\"/><a:font script=\"Guru\" typeface=\"Raavi\"/><a:font script=\"Cans\" typeface=\"Euphemia\"/><a:font script=\"Cher\" typeface=\"Plantagenet Cherokee\"/><a:font script=\"Yiii\" typeface=\"Microsoft Yi Baiti\"/><a:font script=\"Tibt\" typeface=\"Microsoft Himalaya\"/><a:font script=\"Thaa\" typeface=\"MV Boli\"/><a:font script=\"Deva\" typeface=\"Mangal\"/><a:font script=\"Telu\" typeface=\"Gautami\"/><a:font script=\"Taml\" typeface=\"Latha\"/><a:font script=\"Syrc\" typeface=\"Estrangelo Edessa\"/><a:font script=\"Orya\" typeface=\"Kalinga\"/><a:font script=\"Mlym\" typeface=\"Kartika\"/><a:font script=\"Laoo\" typeface=\"DokChampa\"/><a:font script=\"Sinh\" typeface=\"Iskoola Pota\"/><a:font script=\"Mong\" typeface=\"Mongolian Baiti\"/><a:font script=\"Viet\" typeface=\"Times New Roman\"/><a:font script=\"Uigh\" typeface=\"Microsoft Uighur\"/><a:font script=\"Geor\" typeface=\"Sylfaen\"/><a:font script=\"Armn\" typeface=\"Arial\"/><a:font script=\"Bugi\" typeface=\"Leelawadee UI\"/><a:font script=\"Bopo\" typeface=\"Microsoft JhengHei\"/><a:font script=\"Java\" typeface=\"Javanese Text\"/><a:font script=\"Lisu\" typeface=\"Segoe UI\"/><a:font script=\"Mymr\" typeface=\"Myanmar Text\"/><a:font script=\"Nkoo\" typeface=\"Ebrima\"/><a:font script=\"Olck\" typeface=\"Nirmala UI\"/><a:font script=\"Osma\" typeface=\"Ebrima\"/><a:font script=\"Phag\" typeface=\"Phagspa\"/><a:font script=\"Syrn\" typeface=\"Estrangelo Edessa\"/><a:font script=\"Syrj\" typeface=\"Estrangelo Edessa\"/><a:font script=\"Syre\" typeface=\"Estrangelo Edessa\"/><a:font script=\"Sora\" typeface=\"Nirmala UI\"/><a:font script=\"Tale\" typeface=\"Microsoft Tai Le\"/><a:font script=\"Talu\" typeface=\"Microsoft New Tai Lue\"/><a:font script=\"Tfng\" typeface=\"Ebrima\"/></a:majorFont><a:minorFont><a:latin typeface=\"Aptos Narrow\" panose=\"02110004020202020204\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/><a:font script=\"Jpan\" typeface=\"游ゴシック\"/><a:font script=\"Hang\" typeface=\"맑은 고딕\"/><a:font script=\"Hans\" typeface=\"等线\"/><a:font script=\"Hant\" typeface=\"新細明體\"/><a:font script=\"Arab\" typeface=\"Arial\"/><a:font script=\"Hebr\" typeface=\"Arial\"/><a:font script=\"Thai\" typeface=\"Tahoma\"/><a:font script=\"Ethi\" typeface=\"Nyala\"/><a:font script=\"Beng\" typeface=\"Vrinda\"/><a:font script=\"Gujr\" typeface=\"Shruti\"/><a:font script=\"Khmr\" typeface=\"DaunPenh\"/><a:font script=\"Knda\" typeface=\"Tunga\"/><a:font script=\"Guru\" typeface=\"Raavi\"/><a:font script=\"Cans\" typeface=\"Euphemia\"/><a:font script=\"Cher\" typeface=\"Plantagenet Cherokee\"/><a:font script=\"Yiii\" typeface=\"Microsoft Yi Baiti\"/><a:font script=\"Tibt\" typeface=\"Microsoft Himalaya\"/><a:font script=\"Thaa\" typeface=\"MV Boli\"/><a:font script=\"Deva\" typeface=\"Mangal\"/><a:font script=\"Telu\" typeface=\"Gautami\"/><a:font script=\"Taml\" typeface=\"Latha\"/><a:font script=\"Syrc\" typeface=\"Estrangelo Edessa\"/><a:font script=\"Orya\" typeface=\"Kalinga\"/><a:font script=\"Mlym\" typeface=\"Kartika\"/><a:font script=\"Laoo\" typeface=\"DokChampa\"/><a:font script=\"Sinh\" typeface=\"Iskoola Pota\"/><a:font script=\"Mong\" typeface=\"Mongolian Baiti\"/><a:font script=\"Viet\" typeface=\"Arial\"/><a:font script=\"Uigh\" typeface=\"Microsoft Uighur\"/><a:font script=\"Geor\" typeface=\"Sylfaen\"/><a:font script=\"Armn\" typeface=\"Arial\"/><a:font script=\"Bugi\" typeface=\"Leelawadee UI\"/><a:font script=\"Bopo\" typeface=\"Microsoft JhengHei\"/><a:font script=\"Java\" typeface=\"Javanese Text\"/><a:font script=\"Lisu\" typeface=\"Segoe UI\"/><a:font script=\"Mymr\" typeface=\"Myanmar Text\"/><a:font script=\"Nkoo\" typeface=\"Ebrima\"/><a:font script=\"Olck\" typeface=\"Nirmala UI\"/><a:font script=\"Osma\" typeface=\"Ebrima\"/><a:font script=\"Phag\" typeface=\"Phagspa\"/><a:font script=\"Syrn\" typeface=\"Estrangelo Edessa\"/><a:font script=\"Syrj\" typeface=\"Estrangelo Edessa\"/><a:font script=\"Syre\" typeface=\"Estrangelo Edessa\"/><a:font script=\"Sora\" typeface=\"Nirmala UI\"/><a:font script=\"Tale\" typeface=\"Microsoft Tai Le\"/><a:font script=\"Talu\" typeface=\"Microsoft New Tai Lue\"/><a:font script=\"Tfng\" typeface=\"Ebrima\"/></a:minorFont></a:fontScheme><a:fmtScheme name=\"Office\"><a:fillStyleLst><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:gradFill rotWithShape=\"1\"><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:lumMod val=\"110000\"/><a:satMod val=\"105000\"/><a:tint val=\"67000\"/></a:schemeClr></a:gs><a:gs pos=\"50000\"><a:schemeClr val=\"phClr\"><a:lumMod val=\"105000\"/><a:satMod val=\"103000\"/><a:tint val=\"73000\"/></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:lumMod val=\"105000\"/><a:satMod val=\"109000\"/><a:tint val=\"81000\"/></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"5400000\" scaled=\"0\"/></a:gradFill><a:gradFill rotWithShape=\"1\"><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:satMod val=\"103000\"/><a:lumMod val=\"102000\"/><a:tint val=\"94000\"/></a:schemeClr></a:gs><a:gs pos=\"50000\"><a:schemeClr val=\"phClr\"><a:satMod val=\"110000\"/><a:lumMod val=\"100000\"/><a:shade val=\"100000\"/></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:lumMod val=\"99000\"/><a:satMod val=\"120000\"/><a:shade val=\"78000\"/></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"5400000\" scaled=\"0\"/></a:gradFill></a:fillStyleLst><a:lnStyleLst><a:ln w=\"12700\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:prstDash val=\"solid\"/><a:miter lim=\"800000\"/></a:ln><a:ln w=\"19050\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:prstDash val=\"solid\"/><a:miter lim=\"800000\"/></a:ln><a:ln w=\"25400\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:prstDash val=\"solid\"/><a:miter lim=\"800000\"/></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst><a:outerShdw blurRad=\"57150\" dist=\"19050\" dir=\"5400000\" algn=\"ctr\" rotWithShape=\"0\"><a:srgbClr val=\"000000\"><a:alpha val=\"63000\"/></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:solidFill><a:schemeClr val=\"phClr\"><a:tint val=\"95000\"/><a:satMod val=\"170000\"/></a:schemeClr></a:solidFill><a:gradFill rotWithShape=\"1\"><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"93000\"/><a:satMod val=\"150000\"/><a:shade val=\"98000\"/><a:lumMod val=\"102000\"/></a:schemeClr></a:gs><a:gs pos=\"50000\"><a:schemeClr val=\"phClr\"><a:tint val=\"98000\"/><a:satMod val=\"130000\"/><a:shade val=\"90000\"/><a:lumMod val=\"103000\"/></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"63000\"/><a:satMod val=\"120000\"/></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"5400000\" scaled=\"0\"/></a:gradFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements><a:objectDefaults><a:lnDef><a:spPr/><a:bodyPr/><a:lstStyle/><a:style><a:lnRef idx=\"2\"><a:schemeClr val=\"accent1\"/></a:lnRef><a:fillRef idx=\"0\"><a:schemeClr val=\"accent1\"/></a:fillRef><a:effectRef idx=\"1\"><a:schemeClr val=\"accent1\"/></a:effectRef><a:fontRef idx=\"minor\"><a:schemeClr val=\"tx1\"/></a:fontRef></a:style></a:lnDef></a:objectDefaults><a:extraClrSchemeLst/><a:extLst><a:ext uri=\"{05A4C25C-085E-4340-85A3-A5531E510DB2}\"><thm15:themeFamily xmlns:thm15=\"http://schemas.microsoft.com/office/thememl/2012/main\" name=\"Office Theme\" id=\"{2E142A2C-CD16-42D6-873A-C26D2A0506FA}\" vid=\"{1BDDFF52-6CD6-40A5-AB3C-68EB2F1E4D0A}\"/></a:ext></a:extLst></a:theme>", "printer": "RwBvAGQAZQB4ACAARwBYADQAMgAwADAAaQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAgfcABQFDyUBAAEAAAH0BfgDZAABAAABWAIBAAEAyAABAAAAVQBTAEUAUgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAwAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAKQAAQBNRFROAgAAAAUAAADIAAAAABkAAOQMAAAAAAAAuAsAAHAXAAAAAAAA3AUAAFgCAAAAAAAAAAAAAAAAAAD+/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANwwAANoMAAAQJwAAECcAABAnAAAQJwAAoAoAAMIGAAC4BgAALAQAAEABAADSAAAAGAAAAAAAECcQJxAnAAAQJwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYeZh/GgEAQQAAAAAzhgAAAIAAAAAAAAAAAAAAAIAAgAAABIAMAAAAP////8BAAAAAAAAALgLAAC4CwAAAAAAAO/Nq5ABAAAAAAAAAAAAAACAMwYACAAAAB4AAAAAAAAAAAAAAAAAAAABAAAAc3NzZ2R4cAQ=", "logo": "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"};
@@ -2108,11 +2229,11 @@ $('btn-lbl').addEventListener('click',()=>download(false,false,true));
 $('btn-taf-print').addEventListener('click',()=>printLabels(lblTaf(),lblDayName('מדבקות מטבח תפזורת')));
 // report labels (yarin): 3 of each, kitchen format for תפזורת, not marked as printed
 $('btn-taf-rep').addEventListener('click',()=>printLabels(lblTaf().map(j=>({...j,n:3})),lblDayName('מדבקות דיווח תפזורת'),false,true));
-$('btn-rep').addEventListener('click',()=>{const days=result.dates.filter(d=>included.has(d.key)),jobs=labelJobs(days).filter(j=>!j.extra).map(j=>({...j,n:3}));if(jobs.length)saveFiles([{name:labelsName(days).replace(/^מדבקות/,'מדבקות דיווח'),blob:new Blob([buildLabelsXlsx(jobs)],{type:XMIME})}])});
+$('btn-rep').addEventListener('click',()=>{const days=result.dates.filter(d=>included.has(d.key)),jobs=labelJobs(days).filter(j=>!j.extra).map(j=>({...j,n:3}));if(jobs.length)saveFiles([{name:labelsName(days).replace(/^מדבקות/,'מדבקות דיווח'),blob:new Blob([buildLabelsXlsx(jobs,false,true)],{type:XMIME})}])});
 $('btn-jach').addEventListener('click',()=>{const days=lblDays(),jobs=labelJobs(days).filter(j=>j.fmt==='jach');if(jobs.length)saveFiles([{name:labelsName(days).replace(/^מדבקות/,'מדבקות גחנון'),blob:new Blob([buildLabelsXlsx(jobs,true)],{type:XMIME})}])});
 $('btn-taf-ship').addEventListener('click',()=>printLabels(lblTaf().map(j=>({...j,n:2})),lblDayName('מדבקות שילוח תפזורת'),true));
 // shipping labels (yarin): 2 copies of every label row, kg rows with PO 0 included, in a separate file
-$('btn-ship').addEventListener('click',()=>{const days=result.dates.filter(d=>included.has(d.key)),jobs=labelJobs(days).filter(j=>!j.extra).map(j=>({...j,n:2}));if(jobs.length)saveFiles([{name:labelsName(days).replace(/^מדבקות/,'מדבקות לשילוח'),blob:new Blob([buildLabelsXlsx(jobs)],{type:XMIME})}])});
+$('btn-ship').addEventListener('click',()=>{const days=result.dates.filter(d=>included.has(d.key)),jobs=labelJobs(days).filter(j=>!j.extra).map(j=>({...j,n:2}));if(jobs.length)saveFiles([{name:labelsName(days).replace(/^מדבקות/,'מדבקות לשילוח'),blob:new Blob([buildLabelsXlsx(jobs,false,true)],{type:XMIME})}])});
 // a link saved before the site moved to lee-bar.co.il is updated to the new address
 try{$('link').value=(localStorage.getItem('summaryLink')||'').replace('catering.li-bar.co.il','catering.lee-bar.co.il')}catch(e){}
 $('link').addEventListener('input',()=>{try{localStorage.setItem('summaryLink',$('link').value.trim())}catch(e){}});
@@ -2501,7 +2622,7 @@ function renderRouteKitchen(){
     const b=document.createElement('button');b.type='button';b.className='primary';b.textContent='שילוח לפי קווים · '+sj.length*2;
     b.title='2 מדבקות מכל פק"א, לפי סדר הקווים (בלי חמין וחלקי מנה)';
     b.addEventListener('click',()=>{renderRouteKitchen();const nb=[...box.querySelectorAll('button')].pop();nb._ship&&nb._ship()});
-    b._ship=()=>saveFiles([{name:'מדבקות שילוח לפי קווים '+tag+'.xlsx',blob:new Blob([buildLabelsXlsx(sj,true)],{type:XMIME})}]);
+    b._ship=()=>saveFiles([{name:'מדבקות שילוח לפי קווים '+tag+'.xlsx',blob:new Blob([buildLabelsXlsx(sj,true,true)],{type:XMIME})}]);
     box.appendChild(b);
   }
 }
@@ -2509,6 +2630,471 @@ $('btn-route-reset').addEventListener('click',()=>{
   if(!routeDay)return;
   const all=routeLoad('routes'),st=all[routeDay];if(st){delete st.assign;all[routeDay]=st;routeSave('routes',all)}
   renderRoutes();renderLabels();
+});
+</script>
+<script>
+/* ===== ליקוט ושינוע לפי פק"א (yarin 2026-12-30) =====
+   The PO number follows the order from the labels to the car. Every package label carries the PO big, "אריזה 2/3" and a
+   barcode of PO + package number; shipping / report copies carry a barcode of the PO alone (scanning one opens the PO,
+   it never counts as a package). The package list of every PO is the same label rules as always, so a reprint never adds
+   packages. The PO list, scans, shortages, exceptions and dispatches live in the shared SharePoint file
+   (pkaMan / pkaPrn / pkaScan / pkaSt / pkaCfg), so the computer, the handheld and the transport manager see the same. */
+const pkKey=(dk,po)=>dk+'|'+po;
+const pkDigits=po=>/^\d+$/.test(String(po));
+// package barcode: PO digits + 3-digit package number (6801744857 + 2 -> 6801744857002); a PO with other characters -> "PO-2"
+const pkCode=(po,no)=>pkDigits(po)?String(po)+String(no).padStart(3,'0'):String(po)+'-'+no;
+const pkHuman=(po,no)=>no?po+'-'+no:String(po);
+
+/* ---- Code 128 (set C for digit pairs, set B otherwise) drawn on a canvas -> PNG ---- */
+const C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+function c128Values(s){
+  const v=[];let i=0,set=null;
+  const digitsAt=k=>{let n=0;while(k+n<s.length&&/\d/.test(s[k+n]))n++;return n};
+  while(i<s.length){
+    const d=digitsAt(i);
+    if(d>=2&&(set==='C'||d>=4||(i===0&&d===s.length&&d%2===0))){
+      const take=d-(d%2);
+      if(set!=='C'){v.push(set?99:105);set='C'}
+      for(let k=0;k<take;k+=2)v.push(+s.substr(i+k,2));
+      i+=take;continue;
+    }
+    if(set!=='B'){v.push(set?100:104);set='B'}
+    const c=s.charCodeAt(i);v.push(c>=32&&c<128?c-32:0);i++;
+  }
+  let sum=v[0];for(let k=1;k<v.length;k++)sum+=v[k]*k;
+  v.push(sum%103,106);return v;
+}
+const BC_CACHE=new Map();
+// {bytes,w,h}: bars + the human-readable code under them
+function bcPng(code,human){
+  const key=code+'|'+human;if(BC_CACHE.has(key))return BC_CACHE.get(key);
+  const mods=c128Values(code).map(x=>C128[x]).join(''), M=3, Q=10;
+  let total=0;for(const c of mods)total+=+c;
+  const w=(total+2*Q)*M, barH=56, h=barH+26;
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#000';
+  let x=Q*M;[...mods].forEach((c,k)=>{const n=+c*M;if(k%2===0)g.fillRect(x,0,n,barH);x+=n});
+  g.font='bold 22px Arial, sans-serif';g.textAlign='center';g.textBaseline='top';g.fillText(human||code,w/2,barH+3);
+  const b64=cv.toDataURL('image/png').split(',')[1], out={bytes:Uint8Array.from(atob(b64),c=>c.charCodeAt(0)),w,h};
+  BC_CACHE.set(key,out);return out;
+}
+// two-cell anchor (like the kashrut logo) so the barcode stays inside its own label: rows / cols = sizes in pt from the anchor on
+function bcAnchor(id,rid,row,rowOffPt,colOffPt,cxPt,cyPt,rows,cols){
+  const E=12700;let y=rowOffPt+cyPt,i=0;while(i<rows.length-1&&y>rows[i]){y-=rows[i];i++}
+  let x=colOffPt+cxPt,c=0;while(c<cols.length-1&&(cols[c]===0||x>cols[c])){x-=cols[c];c++}
+  return `<xdr:twoCellAnchor editAs="oneCell"><xdr:from><xdr:col>0</xdr:col><xdr:colOff>${Math.round(colOffPt*E)}</xdr:colOff><xdr:row>${row}</xdr:row><xdr:rowOff>${Math.round(rowOffPt*E)}</xdr:rowOff></xdr:from><xdr:to><xdr:col>${c}</xdr:col><xdr:colOff>${Math.round(x*E)}</xdr:colOff><xdr:row>${row+i}</xdr:row><xdr:rowOff>${Math.round(y*E)}</xdr:rowOff></xdr:to><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${id}" name="ברקוד ${id}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${Math.round(cxPt*E)}" cy="${Math.round(cyPt*E)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:twoCellAnchor>`;
+}
+// the barcodes of one workbook: one PNG per code, shared by all its labels
+function bcBook(){
+  const codes=new Map();
+  return {
+    use(code,human){if(!codes.has(code))codes.set(code,{i:codes.size+1,human});return codes.get(code).i},
+    media(){return [...codes].map(([c,o])=>['xl/media/bc'+o.i+'.png',bcPng(c,o.human).bytes])},
+    size(code,cxPt){const o=codes.get(code),p=bcPng(code,o.human);return {cx:cxPt,cy:cxPt*p.h/p.w}}
+  };
+}
+
+/* ---- extra cell styles added to a template's styles.xml (big PO, picking list) ---- */
+function xfAt(styles,i){return (styles.match(/<cellXfs[^>]*>([\s\S]*?)<\/cellXfs>/)[1].match(/<xf [^>]*?(?:\/>|>[\s\S]*?<\/xf>)/g)||[])[i]}
+function fontAt(styles,i){return (styles.match(/<fonts[^>]*>([\s\S]*?)<\/fonts>/)[1].match(/<font>[\s\S]*?<\/font>|<font\/>/g)||[])[i]}
+function xStyles(styles,adds){
+  let fc=+styles.match(/<fonts count="(\d+)"/)[1], bc=+styles.match(/<borders count="(\d+)"/)[1], xc=+styles.match(/<cellXfs count="(\d+)"/)[1];
+  const F=[],B=[],X=[],ids=[];
+  for(const a of adds){
+    const f=a.font?(F.push(a.font),fc+F.length-1):null, b=a.border?(B.push(a.border),bc+B.length-1):null;
+    X.push(a.xf(f,b));ids.push(xc+X.length-1);
+  }
+  styles=styles.replace(/<fonts count="\d+"/,`<fonts count="${fc+F.length}"`).replace('</fonts>',F.join('')+'</fonts>')
+    .replace(/<borders count="\d+"/,`<borders count="${bc+B.length}"`).replace('</borders>',B.join('')+'</borders>')
+    .replace(/<cellXfs count="\d+"/,`<cellXfs count="${xc+X.length}"`).replace('</cellXfs>',X.join('')+'</cellXfs>');
+  return {styles,ids};
+}
+const PICK_ADDS=bord=>[
+  {font:'<font><b/><sz val="16"/><name val="Arial"/><family val="2"/></font>',xf:f=>`<xf numFmtId="0" fontId="${f}" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center" readingOrder="2"/></xf>`},
+  {font:'<font><b/><sz val="12"/><name val="Arial"/><family val="2"/></font>',border:bord,xf:(f,b)=>`<xf numFmtId="0" fontId="${f}" fillId="0" borderId="${b}" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1" readingOrder="2"/></xf>`},
+  {font:'<font><sz val="11"/><name val="Arial"/><family val="2"/></font>',border:bord,xf:(f,b)=>`<xf numFmtId="0" fontId="${f}" fillId="0" borderId="${b}" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1" readingOrder="2"/></xf>`},
+  {font:'<font><b/><sz val="13"/><name val="Arial"/><family val="2"/></font>',xf:f=>`<xf numFmtId="0" fontId="${f}" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1" readingOrder="2"/></xf>`}
+];
+const THIN='<border><left style="thin"><color rgb="FF808080"/></left><right style="thin"><color rgb="FF808080"/></right><top style="thin"><color rgb="FF808080"/></top><bottom style="thin"><color rgb="FF808080"/></bottom><diagonal/></border>';
+// a copy of the font of xf `base` at size `sz`, bold; the new xf keeps the base's border and alignment
+function bigFrom(styles,base,sz){
+  const xf=xfAt(styles,base), fid=+(/fontId="(\d+)"/.exec(xf)[1]);
+  const font=fontAt(styles,fid).replace(/<sz val="[\d.]+"\/>/,`<sz val="${sz}"/>`).replace(/<b\/>/,'').replace('<font>','<font><b/>');
+  return {font,xf:f=>xf.replace(/fontId="\d+"/,`fontId="${f}"`).replace(/<xf /,'<xf ').replace(/applyFont="\d"/,'applyFont="1"')};
+}
+let LBL_ST=null,TAF_ST=null;
+function lblStyles(){
+  if(LBL_ST)return LBL_ST;
+  const r=xStyles(LABEL_TPL.styles,[bigFrom(LABEL_TPL.styles,20,34),...PICK_ADDS(THIN)]);
+  return LBL_ST={styles:r.styles,big:r.ids[0],pick:{title:r.ids[1],head:r.ids[2],cell:r.ids[3],po:r.ids[4]}};
+}
+function tafStyles(){
+  if(TAF_ST)return TAF_ST;
+  const r=xStyles(TAF_TPL.styles,[bigFrom(TAF_TPL.styles,32,40),...PICK_ADDS(THIN)]);
+  return TAF_ST={styles:r.styles,big:r.ids[0],pick:{title:r.ids[1],head:r.ids[2],cell:r.ids[3],po:r.ids[4]}};
+}
+
+/* ---- the PO list of the loaded files: details, products and the package list (from the label rules) ---- */
+function pkContent(j,i){
+  const what=j.cat===j.type||String(j.type).startsWith(j.cat)?j.type:j.cat+' · '+j.type;
+  const amt=j.kg?[j.I,j.J,j.K].filter(Boolean).join(', '):j.fmt==='taf'?'קרטון חם':j.fmt==='jach'?j.I+' מארזים':j.tot?j.tot+' מנות':'';
+  return what+(amt?' · '+amt:'')+(j.pkN>1&&j.pkN<j.pkT?` (${i+1} מתוך ${j.pkN} בשורה)`:'');
+}
+function pkaLocal(){
+  const out=new Map();if(typeof result==='undefined'||!result||!result.hasMulti)return out;
+  const p2=x=>String(x).padStart(2,'0'), hm=(hh,mm)=>hh==null?'':p2(hh)+':'+p2(mm||0), dd=d=>d?d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear():'';
+  const mk=(dk,r,cat)=>({po:r.po,dk,d:dd(r.date),tm:hm(r.hh,r.mm),cust:r.contact||'',phone:r.phone||'',dest:r.address||'',cat:cat||'',types:[],prods:[],pk:[],line:'',driver:''});
+  for(const d of result.dates){
+    for(const r of d.rows){const k=pkKey(d.key,r.po);if(!out.has(k)){const m=mk(d.key,r,MAIN_CAT);m.prods=(r.prods||[]).slice(0,60);out.set(k,m)}const m=out.get(k);if(r.h&&!m.types.includes(r.h))m.types.push(r.h)}
+    for(const o of d.others){const k=pkKey(d.key,o.po);if(!out.has(k)){const m=mk(d.key,o,o.cat);m.prods=(o.items||[]).slice(0,60).map(i=>[i.desc,i.qty]);out.set(k,m)}}
+  }
+  for(const j of labelJobs(result.dates)){
+    const k=pkKey(j.dateKey,j.po);if(!out.has(k))out.set(k,mk(j.dateKey,j,j.cat));
+    const m=out.get(k);if(j.line)m.line=j.line;if(j.driver)m.driver=j.driver;
+    if(!m.types.includes(j.type))m.types.push(j.type);
+    for(let i=0;i<j.pkN;i++)m.pk[j.pk0-1+i]=pkContent(j,i);
+  }
+  for(const m of out.values())for(let i=0;i<m.pk.length;i++)if(m.pk[i]==null)m.pk[i]='';
+  return out;
+}
+const PK_KEEP_DAYS=10;
+const pkCutoff=()=>{const d=new Date(Date.now()-PK_KEEP_DAYS*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function shPut(n,k,v,quiet){
+  const s=SH[n]=SH[n]||{}, cur=s[k];
+  if(cur?JSON.stringify(cur.v??null)===JSON.stringify(v??null):v==null)return false;
+  s[k]={v:v??null,t:Date.now()};
+  if(!quiet){shKeep();spPushSoon()}
+  return true;
+}
+// every PO of the loaded files goes to the shared list, so the transport screen and the handheld see them without typing anything
+function pkaPublish(){
+  if(typeof result==='undefined'||!result||!result.hasMulti)return;
+  const loc=pkaLocal(), cut=pkCutoff(), days=new Set(result.dates.map(d=>d.key));let ch=false;
+  for(const [k,m] of loc)if(m.dk>=cut)ch=shPut('pkaMan',k,m,true)||ch;
+  // a PO that was in the list for one of these days and is no longer in the files (cancelled / not active)
+  for(const k in SH.pkaMan||{}){const v=SH.pkaMan[k].v;if(v&&days.has(v.dk)&&!loc.has(k)&&!v.gone)ch=shPut('pkaMan',k,{...v,gone:true},true)||ch}
+  if(ch){shKeep();spPushSoon()}
+}
+// package labels that were printed (a second print of the same package changes nothing)
+function pkaPrinted(labels){
+  const t=Date.now();let ch=false;
+  for(const l of labels)if(l.pkNo){const k=pkKey(l.dateKey,l.po)+'|'+l.pkNo;if(!(SH.pkaPrn&&SH.pkaPrn[k]&&SH.pkaPrn[k].v))ch=shPut('pkaPrn',k,t,true)||ch}
+  pkaPublish();
+  if(ch){shKeep();spPushSoon()}
+}
+const expandPk=(jobs,copy)=>jobs.flatMap(j=>Array.from({length:j.n},(_,i)=>copy||!j.pk0?j:{...j,pkNo:j.pk0+(i%(j.pkN||1))}));
+
+/* ---- picking list sheet (רשימת ליקוט), added to every package label file ---- */
+function pickSheetXml(labels,st){
+  const loc=pkaLocal(), keys=[];
+  for(const l of labels){const k=pkKey(l.dateKey,l.po);if(!keys.includes(k))keys.push(k)}
+  const X=[],M=[];let r=1;
+  const row=(cells,ht)=>{X.push(`<row r="${r}"${ht?` ht="${ht}" customHeight="1"`:''}>${cells.join('')}</row>`);r++};
+  const now=new Date(),p2=x=>String(x).padStart(2,'0');
+  row([cellXml('A'+r,'רשימת ליקוט · הופקה '+now.getDate()+'.'+(now.getMonth()+1)+' '+p2(now.getHours())+':'+p2(now.getMinutes()),st.title)],26);
+  r++;
+  for(const k of keys){
+    const m=loc.get(k);if(!m)continue;
+    M.push(`A${r}:D${r}`);
+    row([cellXml('A'+r,`פק"א ${m.po} · ${m.cust} · ${m.dest} · ${m.d} ${m.tm} · ${m.pk.length} אריזות`+(m.line?' · '+m.line:''),st.po)],36);
+    row(['אריזה','תוכן האריזה','ברקוד','נאסף'].map((h,i)=>cellXml('ABCD'[i]+r,h,st.head)));
+    m.pk.forEach((c,i)=>row([cellXml('A'+r,(i+1)+' / '+m.pk.length,st.cell),cellXml('B'+r,c,st.cell),cellXml('C'+r,pkHuman(m.po,i+1),st.cell),cellXml('D'+r,'☐',st.cell)]));
+    r++;
+  }
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:D${Math.max(1,r-1)}"/>
+<sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="20"/><cols><col min="1" max="1" width="11" customWidth="1"/><col min="2" max="2" width="62" customWidth="1"/><col min="3" max="3" width="18" customWidth="1"/><col min="4" max="4" width="8" customWidth="1"/></cols>
+<sheetData>${X.join('')}</sheetData>${M.length?`<mergeCells count="${M.length}">${M.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:''}
+<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+}
+
+/* ===== transport screen ===== */
+const TR_ST={wait:'ממתינה לליקוט',pick:'בליקוט',short:'חוסרים',ready:'מוכנה לשינוע',out:'בדרך ללקוח',done:'נמסרה ללקוח',none:'ללא אריזות',gone:'לא בקובץ האחרון'};
+const shV=(n,k)=>{const x=SH[n]&&SH[n][k];return x&&x.v!=null?x.v:null};
+const trMe=()=>{let w='';try{w=localStorage.getItem('trWorker')||''}catch(e){}const a=typeof spAcct!=='undefined'?spAcct:null;return {name:w||(a&&a.name)||'',user:a?String(a.username||'').toLowerCase():''}};
+const trManagers=()=>(shV('pkaCfg','managers')||[]).map(x=>String(x).trim().toLowerCase()).filter(Boolean);
+const trIsMgr=()=>{const me=trMe();return !!me.user&&trManagers().includes(me.user)};
+function trInfo(k){
+  const m=shV('pkaMan',k);if(!m)return null;
+  const T=m.pk.length,sc=[],miss=[],dl=[],dmiss=[];let printed=0;
+  for(let i=1;i<=T;i++){const s=shV('pkaScan',k+'|'+i);sc.push(s);if(!s)miss.push(i);if(shV('pkaPrn',k+'|'+i))printed++;const d=shV('pkaDel',k+'|'+i);dl.push(d);if(!d)dmiss.push(i)}
+  const got=T-miss.length, ex=shV('pkaSt',k+'|ex'), sh=shV('pkaSt',k+'|short'), out=shV('pkaSt',k+'|out'), done=shV('pkaSt',k+'|done');
+  // after the dispatch the driver scans what is unloaded at the customer: all packages (or a documented partial delivery) = delivered
+  const st=out&&(done||(T&&!dmiss.length))?'done':out?'out':m.gone?'gone':(T&&!miss.length)||ex?'ready':sh?'short':got?'pick':T?'wait':'none';
+  return {k,m,T,sc,miss,got,printed,ex,sh,out,done,dl,dmiss,st,lack:st==='short'||!!(ex&&ex.missing&&ex.missing.length)||!!(done&&done.partial)};
+}
+const trKeys=()=>Object.keys(SH.pkaMan||{}).filter(k=>SH.pkaMan[k].v);
+let trSel=null,trDate=null,trQ='',trFilt='',trLast=null;
+const esc=v=>xesc(v==null?'':v);
+const trToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const trDk=k=>k.slice(0,k.indexOf('|'));
+const dkTxt=dk=>{const [y,m,d]=dk.split('-');return DAYS[new Date(+y,+m-1,+d).getDay()]+' '+(+d)+'.'+(+m)};
+function trOpen(){return location.hash==='#shinua'}
+function trShow(){
+  const on=trOpen();if(!on&&trCam)trCamClose();$('tr').hidden=!on;document.querySelector('.wrap').hidden=on;
+  if(on){trRender();setTimeout(()=>$('tr-scan').focus(),50)}
+}
+let trAC=null;
+function trBeep(kind){
+  try{
+    trAC=trAC||new (window.AudioContext||window.webkitAudioContext)();if(trAC.state==='suspended')trAC.resume();
+    const seq={ok:[[1046,.14]],done:[[784,.13],[1046,.13],[1318,.3]],warn:[[523,.16],[523,.16]],bad:[[196,.42],[160,.5]]}[kind]||[[880,.1]];
+    let t=trAC.currentTime+.01;
+    for(const [f,d] of seq){const o=trAC.createOscillator(),g=trAC.createGain();o.type=kind==='bad'?'square':'sine';o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(trAC.destination);o.start(t);o.stop(t+d);t+=d+.04}
+    if(navigator.vibrate)navigator.vibrate(kind==='bad'?[300,120,300]:kind==='warn'?[120,80,120]:60);
+  }catch(e){}
+}
+function trFlash(kind,big,small){
+  const f=$('tr-flash');f.className='trflash '+kind;f.innerHTML=`<div><b>${esc(big)}</b>${small?`<span>${small}</span>`:''}<small>נגיעה לסגירה</small></div>`;f.hidden=false;
+  clearTimeout(trFlash.t);trFlash.t=setTimeout(()=>{f.hidden=true;if(!trCam)$('tr-scan').focus()},kind==='bad'?4000:kind==='warn'?2600:1500);
+  trBeep(kind==='good'?'ok':kind==='done'?'done':kind);
+}
+// which PO a scanned code belongs to: {po,no} (no=null for a PO-only barcode), or null when nobody knows it
+function trParse(code){
+  const c=String(code||'').trim().replace(/\s+/g,'');if(!c)return null;
+  const pos=new Set(trKeys().map(k=>SH.pkaMan[k].v.po));
+  const m=/^(.+)-(\d+)$/.exec(c);
+  if(m&&pos.has(m[1]))return {po:m[1],no:+m[2]};
+  const d=c.replace(/\D/g,'');
+  if(pos.has(c))return {po:c,no:null};
+  if(d&&pos.has(d))return {po:d,no:null};
+  if(d.length>3&&pos.has(d.slice(0,-3)))return {po:d.slice(0,-3),no:+d.slice(-3)};
+  return {po:null,code:c};
+}
+function trKeyFor(po){
+  const ks=trKeys().filter(k=>SH.pkaMan[k].v.po===po);if(!ks.length)return null;
+  return ks.find(k=>trDk(k)===trDate)||ks.find(k=>trDk(k)>=trToday())||ks.sort().pop();
+}
+function trScan(raw){
+  const p=trParse(raw);if(!p)return;
+  const me=trMe();
+  if(!p.po){trLog('bad',raw,'לא מוכר');return trFlash('bad','ברקוד לא מוכר',esc(p.code)+'<br>לא נמצאה פק"א כזו ברשימה')}
+  if(!trSel){
+    const k=trKeyFor(p.po);trSel=k;trRender();
+    if(p.no==null){trLog('info',raw,'נפתחה');return trFlash('info','פק"א '+p.po,'נפתחה לליקוט. סרקו את מדבקות האריזות')}
+  }
+  const cur=trInfo(trSel);if(!cur)return;
+  if(p.po!==cur.m.po){const atCust=cur.st==='out'||cur.st==='done';trLog('bad',raw,'פק"א אחרת');return trFlash('bad',atCust?'לא לפרוק! פק"א אחרת':'פק"א אחרת!',`האריזה שייכת לפק"א <b class="big">${esc(p.po)}</b><br>הפק"א הפתוחה: ${esc(cur.m.po)}${atCust?' ('+esc(cur.m.cust)+')':''}. ${atCust?'האריזה לא שייכת ללקוח הזה':'לא לאסוף אותה להזמנה הזו'}`)}
+  if(p.no==null){trLog('warn',raw,'מדבקת שילוח');return trFlash('warn','זו מדבקה של הפק"א, לא של אריזה','סרקו את מדבקת האריזה (עם "אריזה X / Y")')}
+  if(p.no<1||p.no>cur.T){trLog('bad',raw,'לא נדרשת');return trFlash('bad','האריזה לא נדרשת',`אריזה ${p.no}, ובהזמנה יש ${cur.T} אריזות בלבד`)}
+  if(cur.st==='out'||cur.st==='done'){ // at the customer: what the driver unloads
+    const w=cur.dl[p.no-1];
+    if(w){trLog('warn',raw,'כבר נפרקה');return trFlash('warn','האריזה כבר נמסרה',`אריזה ${p.no} / ${cur.T} · ${tmTxt(w.t)}${w.by?' · '+esc(w.by):''}`)}
+    shPut('pkaDel',trSel+'|'+p.no,{t:Date.now(),by:me.name||me.user||''});
+    const now=trInfo(trSel);trRender();trLog('good',raw,'נמסרה '+p.no+'/'+now.T);
+    if(!now.dmiss.length)return trFlash('done','כל האריזות נמסרו ✓',`פק"א ${esc(now.m.po)} · ${now.T} / ${now.T} · ${esc(now.m.cust)}`);
+    return trFlash('good',`נמסרה ${p.no} / ${now.T} ✓`,`פק"א ${esc(now.m.po)} · נותרו לפרוק ${now.dmiss.length}`);
+  }
+  const was=cur.sc[p.no-1];
+  if(was){trLog('warn',raw,'כבר נסרקה');return trFlash('warn','האריזה כבר נסרקה',`אריזה ${p.no} / ${cur.T} · ${tmTxt(was.t)}${was.by?' · '+esc(was.by):''}`)}
+  shPut('pkaScan',trSel+'|'+p.no,{t:Date.now(),by:me.name||me.user||''});
+  const now=trInfo(trSel);trRender();trLog('good',raw,p.no+'/'+now.T);
+  if(!now.miss.length)trFlash('done','כל האריזות נאספו ✓',`פק"א ${esc(now.m.po)} · ${now.T} / ${now.T} · מוכנה לשינוע`);
+  else trFlash('good',`אריזה ${p.no} / ${now.T} ✓`,`פק"א ${esc(now.m.po)} · נותרו ${now.miss.length}`);
+}
+const tmTxt=t=>{const d=new Date(t),p2=x=>String(x).padStart(2,'0');return d.getDate()+'.'+(d.getMonth()+1)+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
+const trLogs=[];
+function trLog(kind,code,what){trLogs.unshift({kind,code:String(code).trim(),what,t:Date.now()});trLogs.length=Math.min(trLogs.length,8);const el=$('tr-log');if(el)el.innerHTML=trLogs.map(l=>`<span class="lg ${l.kind}">${esc(tmTxt(l.t).split(' ')[1])} · ${esc(l.code)} · ${esc(l.what)}</span>`).join('')}
+function trDates(){
+  const s=new Map();for(const k of trKeys()){const dk=trDk(k);s.set(dk,(s.get(dk)||0)+1)}
+  return [...s].sort((a,b)=>a[0]<b[0]?-1:1);
+}
+function trRender(){
+  if(!trOpen())return;
+  // date list
+  const ds=trDates(), sel=$('tr-date');
+  if(!trDate||(trDate!=='all'&&!ds.some(d=>d[0]===trDate))){const t=trToday();trDate=(ds.find(d=>d[0]===t)||ds.find(d=>d[0]>t)||ds[ds.length-1]||[null])[0]}
+  sel.innerHTML=ds.map(([dk,n])=>`<option value="${dk}"${dk===trDate?' selected':''}>${esc(dkTxt(dk))}${dk===trToday()?' (היום)':''} · ${n}</option>`).join('')+`<option value="all"${trDate==='all'?' selected':''}>כל הימים</option>`;
+  // sign-in line
+  const a=typeof spAcct!=='undefined'?spAcct:null, me=trMe();
+  $('tr-sync').innerHTML=!spOk()?'<span class="bad">פתחו את המסך מהאתר כדי שהנתונים יהיו משותפים</span>':a?`מחובר כ${esc(a.name||a.username)}${trIsMgr()?' · <b>מנהל מורשה</b>':''}${spErr?' · <span class="bad">'+esc(spErr)+'</span>':''}`:'<span class="bad">לא מחובר: הסריקות נשמרות רק במכשיר הזה</span>';
+  $('tr-login').hidden=!!a||!spOk();
+  if(document.activeElement!==$('tr-worker'))$('tr-worker').value=(()=>{try{return localStorage.getItem('trWorker')||''}catch(e){return ''}})();
+  $('tr-worker').placeholder=a&&a.name?a.name:'שם העובד';
+  const all=trKeys().filter(k=>trDate==='all'||trDk(k)===trDate).map(trInfo).filter(Boolean);
+  const live=all.filter(i=>i.st!=='gone');
+  const cnt=s=>live.filter(i=>i.st===s).length, prn=live.reduce((a,i)=>a+i.printed,0), got=live.reduce((a,i)=>a+i.got,0), need=live.reduce((a,i)=>a+i.T,0);
+  const K=[['','סה"כ פק"אות',live.length],['wait','ממתינות לליקוט',cnt('wait')],['pick','בתהליך ליקוט',cnt('pick')],['lack','עם חוסרים',live.filter(i=>i.lack).length],['ready','מוכנות לשינוע',cnt('ready')],['out','בדרך ללקוח',cnt('out')],['done','נמסרו ללקוח',cnt('done')]];
+  $('tr-kpi').innerHTML=K.map(([f,t,n])=>`<button type="button" class="kpi ${f||'all'}${trFilt===f?' on':''}" data-f="${f}"><b>${n}</b><span>${t}</span></button>`).join('')+
+    `<div class="kpi wide"><b>${prn} / ${got}</b><span>מדבקות שהופקו / אריזות שנאספו · נדרשות ${need}</span><i style="--p:${need?Math.round(got/need*100):0}%"></i></div>`;
+  $('tr-empty').hidden=!!trKeys().length;
+  if(trSel&&!trInfo(trSel))trSel=null;
+  $('tr-listbox').hidden=!!trSel;$('tr-po').hidden=!trSel;$('tr-kpi').hidden=!!trSel;document.querySelector('.trbar').hidden=!!trSel;
+  $('tr-scanlbl').textContent=trSel?'סריקת אריזה לפק"א '+trInfo(trSel).m.po:'סריקה (פותחת את הפק"א של האריזה)';
+  if(trSel)return trRenderPo(trInfo(trSel));
+  const q=clean(trQ).toLowerCase();
+  const rows=all.filter(i=>(!trFilt||(trFilt==='lack'?i.lack:i.st===trFilt))&&(!q||[i.m.po,i.m.cust,i.m.dest,i.m.phone,i.m.driver,i.out&&i.out.driver].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(a.st==='gone')-(b.st==='gone')||(a.m.dk<b.m.dk?-1:a.m.dk>b.m.dk?1:0)||String(a.m.tm).localeCompare(String(b.m.tm))||a.m.po.localeCompare(b.m.po));
+  $('tr-found').textContent=(q||trFilt)?rows.length+' פק"אות':'';
+  $('tr-body').innerHTML=rows.map(i=>{const m=i.m,pr=m.prods.map(p=>p[0]+(p[1]?' × '+p[1]:''));
+    return `<tr data-k="${esc(i.k)}" class="st-${i.st}"><td class="po">${esc(m.po)}</td><td>${esc(m.cust)}</td><td class="wrapc">${esc([m.cat,...m.types.filter(t=>t!==m.cat)].filter(Boolean).join(' · '))}</td><td class="wrapc">${esc(m.dest)}</td><td class="n">${esc(trDate==='all'?m.d+' ':'')}${esc(m.tm)}</td><td class="wrapc" title="${esc(pr.join('\n'))}">${esc(pr.slice(0,2).join(' · ')+(pr.length>2?' …(+'+(pr.length-2)+')':''))}</td><td class="n">${i.printed} / ${i.T}</td><td class="n">${i.got}</td><td class="n">${i.T-i.got}</td><td><span class="stp ${i.st}">${TR_ST[i.st]}</span>${i.lack&&i.st!=='short'?' <span class="stp short">חוסר</span>':''}</td></tr>`}).join('')||`<tr><td colspan="10" class="empty">${trKeys().length?'אין פק"אות שמתאימות':'אין עדיין פק"אות'}</td></tr>`;
+}
+function trRenderPo(i){
+  const m=i.m, mgr=trIsMgr(), noMgr=!trManagers().length;
+  const atC=i.st==='out'||i.st==='done';
+  const tiles=m.pk.map((c,x)=>{const s=i.sc[x],d=i.dl[x],pr=shV('pkaPrn',i.k+'|'+(x+1));return `<div class="pk ${atC?(d?'got':''):s?'got':''}"><b>${x+1} / ${i.T}</b><span>${esc(c)}</span><small>${s?'✓ נאספה '+esc(tmTxt(s.t))+(s.by?' · '+esc(s.by):''):pr?'מדבקה הודפסה · ממתינה לסריקה':'מדבקה לא הודפסה'}${d?'<br>✓ נמסרה '+esc(tmTxt(d.t))+(d.by?' · '+esc(d.by):''):atC?'<br>טרם נפרקה':''}</small>${s&&mgr&&i.st!=='out'?`<button type="button" class="ghost tiny" data-unscan="${x+1}">ביטול סריקה</button>`:''}</div>`}).join('');
+  const prods=m.prods.map(p=>`<li>${esc(p[0])}${p[1]?' <b>× '+esc(p[1])+'</b>':''}</li>`).join('');
+  let act='';
+  if(i.st==='out'||i.st==='done'){
+    const dn=i.T-i.dmiss.length;
+    act=`<div class="note info"><b>יצאה ללקוח ${esc(tmTxt(i.out.t))}</b> · אישר: ${esc(i.out.by||'')} · נהג: ${esc(i.out.driver||'')}${i.out.msg?' · הודעה ללקוח: '+esc(i.out.msg):''}</div>`+
+      (i.st==='done'?`<div class="note ${i.done&&i.done.partial?'warn':'info'}"><b>${i.done&&i.done.partial?'נמסרה חלקית':'נמסרה ללקוח'}</b> · ${dn} / ${i.T} אריזות נפרקו${i.done?' · '+esc(i.done.by||'')+' · '+esc(tmTxt(i.done.t))+(i.done.note?' · '+esc(i.done.note):''):''}</div>`
+        :`<div class="note warn"><b>אצל הלקוח: הנהג סורק כל אריזה שהוא מוריד.</b> נפרקו ${dn} / ${i.T}${i.dmiss.length?' · נותרו: '+esc(i.dmiss.join(', ')):''}</div>
+        <div class="trform"><label>מסירה חלקית <input id="tr-dnote" placeholder="מה לא נמסר ולמה (חובה)" autocomplete="off"></label><button type="button" class="ghost" data-act="partial">סיום מסירה חלקית</button></div>`)+
+      (mgr?`<button type="button" class="ghost" data-act="unout">ביטול היציאה (מנהל)</button>`:'');
+  }else if(i.st==='ready'){
+    const drivers=[...new Set(trKeys().map(k=>{const o=shV('pkaSt',k+'|out');return o&&o.driver}).concat(m.driver).filter(Boolean))];
+    act=`${i.ex?`<div class="note warn"><b>נסגרה בחריגה מאושרת</b> · ${esc(i.ex.by)} · ${esc(tmTxt(i.ex.t))} · חסרות: ${esc((i.ex.missing||[]).join(', ')||'אין')} · סיבה: ${esc(i.ex.reason)}</div>`:'<div class="note info"><b>כל האריזות נאספו. הפק"א מוכנה לשינוע.</b></div>'}
+      <div class="trform"><h3>אישור יציאה לשינוע (אחרי העמסה לרכב)</h3>
+      <label>נהג <input id="tr-driver" list="tr-drivers" value="${esc(m.driver||'')}" autocomplete="off"></label><datalist id="tr-drivers">${drivers.map(d=>`<option value="${esc(d)}">`).join('')}</datalist>
+      <label>מאשר/ת <input id="tr-by" value="${esc(trMe().name)}" autocomplete="off"></label>
+      <button type="button" class="primary" data-act="out">אישור יציאה ושליחת הודעה ללקוח</button></div>`;
+  }else if(i.T){
+    act=`${i.sh?`<div class="note bad"><b>דווח חוסר</b> · ${esc(i.sh.by||'')} · ${esc(tmTxt(i.sh.t))}${i.sh.note?' · '+esc(i.sh.note):''} · חסרות: ${esc(i.miss.join(', '))} <button type="button" class="ghost tiny" data-act="unshort">ביטול הדיווח</button></div>`:''}
+      <div class="note warn">אי אפשר לסגור את הפק"א לפני שכל ${i.T} האריזות נסרקו. חסרות עכשיו: <b>${esc(i.miss.join(', '))}</b></div>
+      <div class="trform">${i.sh?'':`<label>דיווח חוסר <input id="tr-short" placeholder="מה חסר / למה" autocomplete="off"></label><button type="button" class="ghost" data-act="short">דיווח חוסר</button>`}
+      <label>אישור חריגה <input id="tr-reason" placeholder="סיבה (חובה)" autocomplete="off"></label><button type="button" class="ghost" data-act="ex"${mgr?'':' disabled'}>סגירה בחריגה (מנהל מורשה)</button>
+      ${mgr?'':`<small>${noMgr?'עוד לא הוגדרו מנהלים מורשים. מגדירים בהגדרות למטה.':'רק מנהל מורשה שמחובר עם החשבון שלו יכול לאשר חריגה.'}</small>`}</div>`;
+  }else act='<div class="note info">אין לפק"א הזו אריזות עם מדבקות (למשל אירוע עם הפעלה). אפשר לאשר את היציאה בלי סריקה.</div>'+`<div class="trform"><label>נהג <input id="tr-driver" value="${esc(m.driver||'')}"></label><label>מאשר/ת <input id="tr-by" value="${esc(trMe().name)}"></label><button type="button" class="primary" data-act="out">אישור יציאה ושליחת הודעה ללקוח</button></div>`;
+  $('tr-po').innerHTML=`<div class="pohead"><button type="button" class="ghost" data-act="back">→ כל הפק"אות</button><span class="stp ${i.st}">${TR_ST[i.st]}</span><button type="button" class="ghost" data-act="print">הדפסת רשימת ליקוט</button></div>
+    <div class="pobig">פק"א <b>${esc(m.po)}</b></div>
+    <div class="prog">${atC?`<b>${i.T-i.dmiss.length} / ${i.T}</b> אריזות נמסרו ללקוח · נאספו במחסן ${i.got}<i style="--p:${i.T?Math.round((i.T-i.dmiss.length)/i.T*100):0}%"></i>`:`<b>${i.got} / ${i.T}</b> אריזות נאספו${i.T?` · נותרו ${i.miss.length}`:''} · מדבקות שהופקו ${i.printed}<i style="--p:${i.T?Math.round(i.got/i.T*100):0}%"></i>`}</div>
+    <dl class="podl"><dt>לקוח</dt><dd>${esc(m.cust)}${m.phone?' · <a href="tel:'+esc(m.phone)+'" dir="ltr">'+esc(m.phone)+'</a>':''}</dd><dt>הזמנה</dt><dd>${esc([m.cat,...m.types.filter(t=>t!==m.cat)].filter(Boolean).join(' · '))}</dd><dt>יעד</dt><dd>${esc(m.dest)}</dd><dt>אספקה</dt><dd>${esc(dkTxt(m.dk))} · ${esc(m.d)} · ${esc(m.tm)}</dd>${m.line?`<dt>קו</dt><dd>${esc(m.line)}${m.driver?' · נהג '+esc(m.driver):''}</dd>`:''}</dl>
+    ${act}
+    <h3 class="trh">${atC?'אריזות לפריקה אצל הלקוח':'אריזות לאיסוף'}</h3><div class="pks">${tiles||'<span class="status">אין</span>'}</div>
+    <details class="prods"><summary>פירוט המוצרים (${m.prods.length})</summary><ul>${prods}</ul></details>`;
+}
+function trPrint(i){
+  const m=i.m;
+  $('tr-print').innerHTML=`<h1>רשימת ליקוט · פק"א ${esc(m.po)}</h1><p>${esc(m.cust)} · ${esc(m.dest)} · ${esc(m.d)} ${esc(m.tm)} · ${i.T} אריזות${m.line?' · '+esc(m.line):''}</p>
+    <table><thead><tr><th>אריזה</th><th>תוכן</th><th>ברקוד</th><th>נאסף</th></tr></thead><tbody>${m.pk.map((c,x)=>`<tr><td>${x+1} / ${i.T}</td><td>${esc(c)}</td><td dir="ltr">${esc(pkHuman(m.po,x+1))}</td><td>${i.sc[x]?'✓':'☐'}</td></tr>`).join('')}</tbody></table>
+    <h2>מוצרים</h2><ul>${m.prods.map(p=>`<li>${esc(p[0])}${p[1]?' × '+esc(p[1]):''}</li>`).join('')}</ul>`;
+  document.body.classList.add('trprinting');
+  window.addEventListener('afterprint',()=>document.body.classList.remove('trprinting'),{once:true});
+  window.print();
+}
+function trMsg(m,o){
+  return `שלום ${m.cust||''},\nההזמנה שלכם (פק"א ${m.po}) יצאה עכשיו אליכם מלי בר${o.driver?' עם הנהג '+o.driver:''}.\nיעד: ${m.dest}\nאספקה: ${m.d} ${m.tm}\nתודה ובתיאבון!`;
+}
+async function trSend(k,m,o){
+  const text=trMsg(m,o), hook=shV('pkaCfg','hook');
+  let d=String(m.phone||'').replace(/\D/g,'');if(d.startsWith('0'))d='972'+d.slice(1);else if(d&&!d.startsWith('972'))d='972'+d;
+  if(hook){
+    try{await fetch(hook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({event:'dispatched',po:m.po,date:m.d,time:m.tm,customer:m.cust,phone:m.phone,phoneIntl:d,destination:m.dest,driver:o.driver,approvedBy:o.by,at:new Date(o.t).toISOString(),text})});
+      shPut('pkaSt',k+'|out',{...o,msg:'נשלחה לשירות ההודעות'})}
+    catch(e){shPut('pkaSt',k+'|out',{...o,msg:'השליחה לשירות נכשלה'})}
+  }else if(d){
+    window.open('https://wa.me/'+d+'?text='+encodeURIComponent(text),'_blank');
+    shPut('pkaSt',k+'|out',{...o,msg:'נפתחה בוואטסאפ'});
+  }else shPut('pkaSt',k+'|out',{...o,msg:'אין טלפון ללקוח'});
+  trRender();
+}
+function trAct(act,el){
+  const i=trSel&&trInfo(trSel), me=trMe(), t=Date.now();
+  if(act==='back'){trSel=null;trRender();return}
+  if(!i)return;
+  if(act==='print')return trPrint(i);
+  if(act==='short'){shPut('pkaSt',i.k+'|short',{by:me.name||me.user,user:me.user,t,note:$('tr-short').value.trim(),missing:i.miss})}
+  if(act==='unshort')shPut('pkaSt',i.k+'|short',null);
+  if(act==='ex'){
+    if(!trIsMgr())return trFlash('bad','אין הרשאה','רק מנהל מורשה יכול לאשר חריגה');
+    const reason=$('tr-reason').value.trim();if(!reason){$('tr-reason').focus();return trFlash('warn','חסרה סיבה','כתבו את סיבת החריגה')}
+    shPut('pkaSt',i.k+'|ex',{by:me.name||me.user,user:me.user,t,reason,missing:i.miss});
+  }
+  if(act==='out'){
+    const by=$('tr-by').value.trim(), driver=$('tr-driver').value.trim();
+    if(!by){$('tr-by').focus();return trFlash('warn','חסר שם המאשר','כתבו מי מאשר את היציאה')}
+    if(!driver){$('tr-driver').focus();return trFlash('warn','חסר נהג','כתבו את שם הנהג')}
+    const o={by,user:me.user,t,driver};shPut('pkaSt',i.k+'|out',o);trSend(i.k,i.m,o);
+    trFlash('done','יצאה ללקוח ✓','פק"א '+esc(i.m.po)+' · נהג '+esc(driver));
+  }
+  if(act==='unout'&&trIsMgr()){shPut('pkaSt',i.k+'|out',null);shPut('pkaSt',i.k+'|done',null)}
+  if(act==='partial'){const note=$('tr-dnote').value.trim();if(!note){$('tr-dnote').focus();return trFlash('warn','חסר הסבר','כתבו מה לא נמסר ולמה')}
+    shPut('pkaSt',i.k+'|done',{by:me.name||me.user,user:me.user,t,partial:true,note,missing:i.dmiss})}
+  trRender();
+}
+/* phone camera: the browser's own barcode reader where there is one (Android Chrome), otherwise ZXing */
+let trCam=null;
+function trCamHit(code){
+  code=String(code||'').trim();if(!code||!trCam)return;
+  const now=Date.now(),same=code===trCam.last&&now-trCam.lastT<2500;trCam.last=code;trCam.lastT=now;
+  if(same)return; // the same label is still in front of the camera: once is enough until it leaves the picture
+  trScan(code);
+}
+async function trCamOpen(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return trFlash('bad','אין גישה למצלמה','פתחו את המסך מהאתר (https) בדפדפן של הטלפון');
+  const box=$('tr-cam'),video=$('tr-video');box.hidden=false;$('tr-camtxt').textContent='פותחים את המצלמה…';
+  trCam={last:'',lastT:0,on:true};
+  try{
+    let fm=[];if('BarcodeDetector' in window)fm=await BarcodeDetector.getSupportedFormats().catch(()=>[]);
+    if(fm.includes('code_128')){
+      const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+      trCam.st=st;video.srcObject=st;await video.play();
+      const det=new BarcodeDetector({formats:['code_128']}),cam=trCam;
+      const loop=async()=>{if(!cam.on)return;try{const r=await det.detect(video);if(r&&r[0])trCamHit(r[0].rawValue)}catch(e){}setTimeout(loop,120)};loop();
+    }else{
+      if(!window.ZXing)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+      const h=new Map();h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.CODE_128]);h.set(ZXing.DecodeHintType.TRY_HARDER,true);
+      const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+      trCam.st=st;video.srcObject=st;await video.play();
+      // own frame loop at the camera's full size (ZXing's own video loop can read a too-small canvas)
+      const mf=new ZXing.MultiFormatReader();mf.setHints(h);
+      const cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true}),cam=trCam;
+      const loop=()=>{if(!cam.on)return;
+        const w=video.videoWidth,hh=video.videoHeight;
+        if(w&&hh){if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh}g.drawImage(video,0,0,w,hh);
+          try{const r=mf.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv))));if(r)trCamHit(r.getText())}catch(e){}}
+        setTimeout(loop,150)};
+      loop();
+    }
+    $('tr-camtxt').textContent='מכוונים את המצלמה לברקוד שעל האריזה';
+  }catch(e){trCamClose();trFlash('bad','המצלמה לא נפתחה',e&&e.name==='NotAllowedError'?'צריך לאשר לדפדפן גישה למצלמה':'נסו שוב, או הקלידו את המספר שמתחת לברקוד')}
+}
+function trCamClose(){
+  if(trCam){trCam.on=false;try{trCam.reader&&trCam.reader.reset()}catch(e){}try{trCam.st&&trCam.st.getTracks().forEach(t=>t.stop())}catch(e){}}
+  trCam=null;const v=$('tr-video');try{v.pause();v.srcObject=null}catch(e){}$('tr-cam').hidden=true;
+}
+function trSettings(){
+  const box=$('tr-cfg'), can=trIsMgr()||!trManagers().length;
+  box.innerHTML=`<h3>הגדרות</h3>
+    <label>מנהלים מורשים לאישור חריגה (אימייל עבודה, אחד בכל שורה)<textarea id="tr-mgrs" rows="3" dir="ltr"${can?'':' disabled'}>${esc(trManagers().join('\n'))}</textarea></label>
+    <label>כתובת שירות ההודעות ללקוח (Webhook, למשל Power Automate). ריק = נפתחת הודעת וואטסאפ מוכנה<input id="tr-hook" dir="ltr" value="${esc(shV('pkaCfg','hook')||'')}"${can?'':' disabled'}></label>
+    ${can?'<button type="button" class="primary" id="tr-cfg-save">שמירה</button>':'<small>רק מנהל מורשה יכול לשנות.</small>'}
+    <small>${trMe().user?'החשבון שלך: '+esc(trMe().user):'כדי להיות מנהל מורשה צריך להתחבר עם Microsoft.'} ההגדרות נשמרות בקובץ המשותף בשייר פוינט.</small>`;
+  box.hidden=!box.hidden;
+  const s=$('tr-cfg-save');if(s)s.addEventListener('click',()=>{
+    const list=$('tr-mgrs').value.split(/[\n,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);
+    if(list.length&&trMe().user&&!list.includes(trMe().user)&&!confirm('החשבון שלך לא ברשימה, ואחרי השמירה לא תוכלי לשנות את ההגדרות. לשמור?'))return;
+    shPut('pkaCfg','managers',list);shPut('pkaCfg','hook',$('tr-hook').value.trim()||null);box.hidden=true;trRender();
+  });
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const scan=$('tr-scan');
+  const go=()=>{const v=scan.value;scan.value='';if(v.trim())trScan(v)};
+  scan.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();go()}});
+  $('tr-scan-go').addEventListener('click',()=>{go();scan.focus()});
+  $('tr-flash').addEventListener('click',()=>{$('tr-flash').hidden=true;scan.focus()});
+  $('tr-date').addEventListener('change',e=>{trDate=e.target.value;trSel=null;trRender()});
+  $('tr-q').addEventListener('input',e=>{trQ=e.target.value;trRender()});
+  $('tr-kpi').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;trFilt=trFilt===b.dataset.f?'':b.dataset.f;trSel=null;trRender()});
+  $('tr-body').addEventListener('click',e=>{const r=e.target.closest('tr[data-k]');if(!r)return;trSel=r.dataset.k;trRender();window.scrollTo(0,0);scan.focus()});
+  $('tr-po').addEventListener('click',e=>{
+    const u=e.target.closest('[data-unscan]');if(u&&trIsMgr()){shPut('pkaScan',trSel+'|'+u.dataset.unscan,null);trRender();return}
+    const a=e.target.closest('[data-act]');if(a)trAct(a.dataset.act,a);
+  });
+  $('tr-worker').addEventListener('change',e=>{try{localStorage.setItem('trWorker',e.target.value.trim())}catch(x){}trRender()});
+  $('tr-login').addEventListener('click',()=>$('sp-in').click());
+  $('tr-gear').addEventListener('click',trSettings);
+  $('tr-cam-btn').addEventListener('click',trCamOpen);$('tr-cam-x').addEventListener('click',trCamClose);
+  // the handheld scanner types the code and Enter: keep the scan field ready unless another field is being used
+  document.addEventListener('keydown',e=>{
+    if(!trOpen())return;const a=document.activeElement;
+    if(e.key.length===1&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))scan.focus();
+  });
+  window.addEventListener('hashchange',trShow);
+  trShow();
+  // while the screen is open, other devices' scans show up within a few seconds
+  setInterval(()=>{if(trOpen()&&!document.hidden&&typeof spAcct!=='undefined'&&spAcct)spSync()},8000);
 });
 </script>
 </body></html>
