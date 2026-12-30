@@ -1962,21 +1962,16 @@ function labelJobs(days){
 const LBL_PER_SHEET=1000;
 function labelSheetXml(labels,opt={}){
   const X=[],A=[],M=[];
+  const N=opt.bc?20:19;
   labels.forEach((j,b)=>{
-    const o=b*19, R=n=>n+o;
+    const o=b*N, R=n=>n+o;
     const row=(n,cells,ht)=>X.push(`<row r="${R(n)}"${ht?` ht="${ht}" customHeight="1"`:''}>${cells.join('')}</row>`);
     const L=(n,lab,v,st,ht)=>row(n,[cellXml('A'+R(n),lab,19),cellXml('B'+R(n),v,st)],ht);
-    row(1,[cellXml('A'+R(1),' ',18)],opt.bc?8:0);row(2,[],opt.bc?58:0);
-    // barcode across A-B at the top: PO + package number (package labels) or the PO alone (copies)
-    if(opt.bc){const code=j.pkNo?pkCode(j.po,j.pkNo):String(j.po),rid='rId'+(1+opt.bc.use(code,pkHuman(j.po,j.pkNo))),z=opt.bc.size(code,290);A.push(bcAnchor(100000+b,rid,o+1,1.5,8.75,z.cx,z.cy,[58,26.25,26.25],[153.75,153.75,153.75]))}
+    row(1,[cellXml('A'+R(1),' ',18)]);
     // line (קו) from the delivery routes, right above מס פק"א (yarin's photo); rows must stay in ascending order or Excel drops them
     if(j.line)row(3,[cellXml('A'+R(3),j.line,21),cellXml('B'+R(3),j.driver?'נהג: '+j.driver:'',21)]);
-    const po=j.labelPo||j.po;
-    if(opt.big){row(4,[cellXml('A'+R(4),'פק"א '+po,opt.big),cellXml('B'+R(4),'',opt.big)],46);M.push('A'+R(4)+':B'+R(4))}
-    else L(4,'מס פק"א:',/^\d+$/.test(po)?Number(po):po,20);
-    if(j.pkNo)L(5,'אריזה:',j.pkNo+' / '+j.pkT,20);
-    else if(opt.bc&&j.pkT)L(5,'אריזות בפק"א:',j.pkT,22);
-    else row(5,[cellXml('A'+R(5),'',21),cellXml('B'+R(5),'',21)]);
+    const po=j.labelPo||j.po;L(4,'מס פק"א:',/^\d+$/.test(po)?Number(po):po,20);
+    row(5,[cellXml('A'+R(5),'',21),cellXml('B'+R(5),'',21)]);
     L(6,'שם לקוח:',j.contact,22);L(7,'מס טלפון:',j.phone,23);L(8,'כתובת:',j.address,22,78.75);L(9,'סוג מנה:',j.type,22);
     const RL=j.rowLabels||['בשרי:','טיבעוני:','אלרגניים:'];
     L(10,RL[0],j.I,22);L(11,RL[1],j.J,22);L(12,RL[2],j.K,22);L(13,'סה"כ מנות:',j.tot,22);
@@ -1984,10 +1979,13 @@ function labelSheetXml(labels,opt={}){
     row(17,[cellXml('A'+R(17),'',21),cellXml('B'+R(17),'',30)],27);
     row(18,[cellXml('A'+R(18),'',21),cellXml('B'+R(18),'עופות מהדרין',21)]);
     row(19,[cellXml('B'+R(19),'בקר חלק',21)]);
+    // ליקוט לפי פק"א (yarin: same format, barcode at the bottom, in the empty part of the label): PO + package number, or the PO alone on copies
+    if(opt.bc){row(20,[],40);const code=j.pkNo?pkCode(j.po,j.pkNo):String(j.po),rid='rId'+(1+opt.bc.use(code,pkHuman(j.po,j.pkNo,j.pkT))),z=opt.bc.size(code,250);
+      A.push(bcAnchor(100000+b,rid,19+o,0,28.75,z.cx,z.cy,[40,26.25,26.25],[153.75,153.75,153.75]))}
     // kashrut logo next to the two lines, where it sits in the template
     A.push(`<xdr:twoCellAnchor editAs="oneCell"><xdr:from><xdr:col>0</xdr:col><xdr:colOff>396875</xdr:colOff><xdr:row>${16+o}</xdr:row><xdr:rowOff>31750</xdr:rowOff></xdr:from><xdr:to><xdr:col>0</xdr:col><xdr:colOff>1524001</xdr:colOff><xdr:row>${18+o}</xdr:row><xdr:rowOff>269876</xdr:rowOff></xdr:to><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${b+2}" name="לוגו ${b+1}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1127126" cy="920751"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:twoCellAnchor>`);
   });
-  const last=labels.length*19, brk=labels.slice(1).map((_,i)=>`<brk id="${(i+1)*19}" max="16383" man="1"/>`);
+  const last=labels.length*N, brk=labels.slice(1).map((_,i)=>`<brk id="${(i+1)*N}" max="16383" man="1"/>`);
   const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><dimension ref="A1:B${last}"/>
 <sheetViews><sheetView rightToLeft="1" view="pageBreakPreview" zoomScale="60" zoomScaleNormal="100" workbookViewId="0"/></sheetViews>
@@ -2121,17 +2119,14 @@ function tafValues(j,ship){
     A20:'קרטונים חמים :',D20:k.hot,A21:'קרטון סלטים :',D21:k.saladCart,A22:'הערות למטבח:',D22:j.notes,D24:'עופות מהדרין',D25:'בקר חלק'};
 }
 function tafSheetXml(labels,ship,opt={}){
-  const T=ship?TAF_TPL.s:TAF_TPL.k, N=ship?29:26, X=[], M=[], A=[];
+  const T=ship?TAF_TPL.s:TAF_TPL.k, N=(ship?29:26)+(opt.bc?1:0), X=[], M=[], A=[];
   labels.forEach((j,b)=>{
     const o=b*N, v=tafValues(j,ship);
-    // ליקוט לפי פק"א: kitchen label = package (barcode PO + package, "אריזה X / Y", big PO); shipping label = PO barcode
-    for(const [r,ht,cells] of T.rows){
-      if(!ship&&r===5&&opt.big){X.push(`<row r="${5+o}" ht="54" customHeight="1">${'ABCDE'.split('').map(c=>cellXml(c+(5+o),c==='A'?'פק"א '+j.po:'',opt.big)).join('')}</row>`);M.push(`A${5+o}:E${5+o}`)}
-      else X.push(`<row r="${r+o}"${ht?` ht="${ht}" customHeight="1"`:''}>${cells.map(([c,s])=>cellXml(c+(r+o),v[c+r]??'',s)).join('')}</row>`);
-      if(!ship&&r===5&&j.pkNo)X.push(`<row r="${6+o}">${cellXml('A'+(6+o),'אריזה:',32)}${cellXml('D'+(6+o),j.pkNo+' / '+j.pkT,opt.big||32)}</row>`);
-    }
-    if(opt.bc){const code=j.pkNo?pkCode(j.po,j.pkNo):String(j.po),rid='rId'+(1+opt.bc.use(code,pkHuman(j.po,j.pkNo))),z=opt.bc.size(code,ship?250:300);
-      A.push(ship?bcAnchor(100000+b,rid,2+o,0,7.5,z.cx,z.cy,[23.25,23.25,23.25],[157.5,184.5,50]):bcAnchor(100000+b,rid,o+1,4,30,z.cx,z.cy,[27.75,27.75,27.75],[188,0,0,133.5,40,150]))}
+    for(const [r,ht,cells] of T.rows)X.push(`<row r="${r+o}"${ht?` ht="${ht}" customHeight="1"`:''}>${cells.map(([c,s])=>cellXml(c+(r+o),v[c+r]??'',s)).join('')}</row>`);
+    // barcode in its own row under the label (yarin: same format, barcode at the bottom)
+    if(opt.bc){const L=ship?30:27;X.push(`<row r="${L+o}" ht="44" customHeight="1"></row>`);
+      const code=j.pkNo?pkCode(j.po,j.pkNo):String(j.po),rid='rId'+(1+opt.bc.use(code,pkHuman(j.po,j.pkNo,j.pkT))),z=opt.bc.size(code,ship?250:280);
+      A.push(ship?bcAnchor(100000+b,rid,L-1+o,0,46,z.cx,z.cy,[44,23.25],[157.5,184.5,50]):bcAnchor(100000+b,rid,L-1+o,0,40,z.cx,z.cy,[44,27.75],[188,0,0,133.5,40,150]))}
     if(ship)M.push(`A${5+o}:B${5+o}`);
     else{
       M.push(`A${23+o}:D${23+o}`,`A${24+o}:A${25+o}`);
@@ -2643,7 +2638,7 @@ const pkKey=(dk,po)=>dk+'|'+po;
 const pkDigits=po=>/^\d+$/.test(String(po));
 // package barcode: PO digits + 3-digit package number (6801744857 + 2 -> 6801744857002); a PO with other characters -> "PO-2"
 const pkCode=(po,no)=>pkDigits(po)?String(po)+String(no).padStart(3,'0'):String(po)+'-'+no;
-const pkHuman=(po,no)=>no?po+'-'+no:String(po);
+const pkHuman=(po,no,tot)=>no?po+'-'+no+(tot?'   ('+no+'/'+tot+')':''):String(po);
 
 /* ---- Code 128 (set C for digit pairs, set B otherwise) drawn on a canvas -> PNG ---- */
 const C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
@@ -2670,11 +2665,15 @@ function bcPng(code,human){
   const key=code+'|'+human;if(BC_CACHE.has(key))return BC_CACHE.get(key);
   const mods=c128Values(code).map(x=>C128[x]).join(''), M=3, Q=10;
   let total=0;for(const c of mods)total+=+c;
-  const w=(total+2*Q)*M, barH=56, h=barH+26;
+  const w=(total+2*Q)*M, barH=48, h=barH+34;
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;
   const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#000';
   let x=Q*M;[...mods].forEach((c,k)=>{const n=+c*M;if(k%2===0)g.fillRect(x,0,n,barH);x+=n});
-  g.font='bold 22px Arial, sans-serif';g.textAlign='center';g.textBaseline='top';g.fillText(human||code,w/2,barH+3);
+  // under the bars: the package "1 / 11" big (readable even when the scanner doesn't work), the code small on the side
+  const m=/^(.*?)\s+\((\d+)\/(\d+)\)$/.exec(human||'');g.textBaseline='top';
+  if(m){g.font='bold 30px Arial, sans-serif';g.textAlign='center';g.fillText(m[2]+' / '+m[3],w/2,barH+2);
+    g.font='15px Arial, sans-serif';g.textAlign='left';g.fillText(m[1],Q*M,barH+10)}
+  else{g.font='bold 22px Arial, sans-serif';g.textAlign='center';g.fillText(human||code,w/2,barH+3)}
   const b64=cv.toDataURL('image/png').split(',')[1], out={bytes:Uint8Array.from(atob(b64),c=>c.charCodeAt(0)),w,h};
   BC_CACHE.set(key,out);return out;
 }
@@ -2725,12 +2724,12 @@ function bigFrom(styles,base,sz){
 let LBL_ST=null,TAF_ST=null;
 function lblStyles(){
   if(LBL_ST)return LBL_ST;
-  const r=xStyles(LABEL_TPL.styles,[bigFrom(LABEL_TPL.styles,20,34),...PICK_ADDS(THIN)]);
+  const r=xStyles(LABEL_TPL.styles,[bigFrom(LABEL_TPL.styles,20,24),...PICK_ADDS(THIN)]);
   return LBL_ST={styles:r.styles,big:r.ids[0],pick:{title:r.ids[1],head:r.ids[2],cell:r.ids[3],po:r.ids[4]}};
 }
 function tafStyles(){
   if(TAF_ST)return TAF_ST;
-  const r=xStyles(TAF_TPL.styles,[bigFrom(TAF_TPL.styles,32,40),...PICK_ADDS(THIN)]);
+  const r=xStyles(TAF_TPL.styles,[bigFrom(TAF_TPL.styles,32,28),...PICK_ADDS(THIN)]);
   return TAF_ST={styles:r.styles,big:r.ids[0],pick:{title:r.ids[1],head:r.ids[2],cell:r.ids[3],po:r.ids[4]}};
 }
 
