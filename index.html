@@ -2948,7 +2948,7 @@ function trRender(){
   // sign-in line
   const a=typeof spAcct!=='undefined'?spAcct:null, me=trMe();
   $('tr-sync').innerHTML=!spOk()?'<span class="bad">פתחו את המסך מהאתר כדי שהנתונים יהיו משותפים</span>':a?`מחובר כ${esc(a.name||a.username)}${trIsMgr()?' · <b>מנהל מורשה</b>':''}${spErr?' · <span class="bad">'+esc(spErr)+'</span>':''}`:'<span class="bad">לא מחובר: הסריקות נשמרות רק במכשיר הזה</span>';
-  if(gasUrl())$('tr-sync').innerHTML+=gasErr?' · <span class="bad">'+esc(gasErr)+'</span>':' · שרת הנהגים מחובר';
+  if(gasUrl()){const g=gasErr?'<span class="bad">'+esc(gasErr)+'</span>':'מחובר לשרת הנהגים: הנתונים משותפים לכל המכשירים';$('tr-sync').innerHTML=a?$('tr-sync').innerHTML+' · '+g:g}
   $('tr-login').hidden=!!a||!spOk();
   if(document.activeElement!==$('tr-worker'))$('tr-worker').value=(()=>{try{return localStorage.getItem('trWorker')||''}catch(e){return ''}})();
   $('tr-worker').placeholder=a&&a.name?a.name:'שם העובד';
